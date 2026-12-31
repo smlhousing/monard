@@ -1,0 +1,18 @@
+{
+  "name": "monard-payment-calculator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bundle:site": "mkdir -p dist && cp index.html dist/index.html && cp assets/siteplan-monard.webp dist/siteplan-monard.webp && cp assets/siteplan-monard.jpg dist/siteplan-monard.jpg && esbuild src/promo-admin.js --bundle --format=iife --global-name=MonardPromo --outfile=dist/promo-admin.js"
+  },
+  "dependencies": {
+    "@netlify/database": "^2.0.4",
+    "@netlify/identity": "^2.0.1",
+    "@netlify/server": "^0.1.6",
+    "drizzle-orm": "^1.0.0-beta.22"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^1.0.0-beta.22",
+    "esbuild": "^0.28.2"
+  }
+}

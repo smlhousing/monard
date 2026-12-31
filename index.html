@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi Pembayaran Properti — Cluster Monard (The Armont Residences)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Fraunces', 'Georgia', 'serif'],
+          },
+          colors: {
+            navy: {
+              950: '#090E1A',
+              900: '#0F172A',
+              800: '#1E293B',
+            },
+            royal: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563EB',
+              700: '#1d4ed8',
+              800: '#1E3A8A',
+              900: '#172554',
+            },
+            gold: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              500: '#f59e0b',
+              600: '#D97706',
+              700: '#b45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    button[data-unit-write]:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .siteplan-plot {
+      cursor: pointer;
+      outline: none;
+    }
+    .siteplan-plot .plot-hitbox {
+      fill: rgba(255, 255, 255, 0);
+      stroke: rgba(15, 23, 42, 0);
+      stroke-width: 5;
+      transition: fill 140ms ease, stroke 140ms ease;
+    }
+    .siteplan-plot:hover .plot-hitbox,
+    .siteplan-plot:focus-visible .plot-hitbox {
+      fill: rgba(255, 255, 255, 0.34);
+      stroke: #0F172A;
+    }
+    .siteplan-plot.is-dimmed {
+      opacity: 0.24;
+    }
+    .siteplan-plot .plot-dot {
+      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .siteplan-plot:hover .plot-dot,
+    .siteplan-plot:focus-visible .plot-dot {
+      transform: scale(1.22);
+    }
+    .badge-hatch-swatch {
+      background-color: #cbd5e1;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(15, 23, 42, 0.65) 0px,
+        rgba(15, 23, 42, 0.65) 2px,
+        transparent 2px,
+        transparent 5px
+      );
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0F172A !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-shadow-none {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .print-full {
+        grid-column: span 12 / span 12 !important;
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print">
+    <div class="bg-navy-900 text-white px-4 py-3 rounded-xl shadow-xl border border-gold-600/30 flex items-center gap-2.5 text-sm font-medium">
+      <svg class="w-5 h-5 text-gold-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span id="toast-message">Berhasil disalin!</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-navy-900 text-white border-b border-slate-800 sticky top-0 z-30 no-print shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-royal-800 via-royal-600 to-navy-900 border border-gold-500/50 text-white flex items-center justify-center font-extrabold text-base tracking-wider shadow-md shrink-0">
+          MN
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-sm sm:text-base lg:text-lg font-bold text-white tracking-tight leading-snug">
+              Simulasi Pembayaran Properti — Cluster Monard
+            </h1>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-gold-600/20 text-gold-200 border border-gold-500/40">
+              The Armont Residences
+            </span>
+          </div>
+          <p id="header-promo-period" class="text-xs text-slate-300 mt-0.5">Kalkulator Pembayaran Properti</p>
+        </div>
+        <div class="ml-auto shrink-0">
+          <button id="tab-login" type="button" onclick="switchView('login')" class="rounded-lg border border-slate-600 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:border-slate-400 hover:text-white whitespace-nowrap cursor-pointer">Masuk Admin</button>
+          <button id="promo-logout" type="button" class="hidden rounded-lg border border-slate-600 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:border-slate-400 hover:text-white whitespace-nowrap cursor-pointer">Keluar</button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center self-start max-w-full bg-navy-800/90 p-1 rounded-xl border border-slate-700/80 overflow-x-auto min-w-0">
+        <button id="tab-siteplan" onclick="switchView('siteplan')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-royal-600 text-white shadow-sm whitespace-nowrap cursor-pointer">
+          Site Plan
+        </button>
+        <button id="tab-simulasi" onclick="switchView('simulasi')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap cursor-pointer">
+          Kalkulator Simulasi
+        </button>
+        <button id="tab-compare" onclick="switchView('compare')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap cursor-pointer">
+          Perbandingan Cara Bayar
+        </button>
+        <!-- Hanya tampil setelah admin masuk -->
+        <div id="admin-tabs" class="hidden flex items-center">
+          <button id="tab-admin" onclick="switchView('admin')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+            <span>Master Data Unit</span>
+            <span id="unit-count-badge" class="bg-gold-600/30 text-gold-200 border border-gold-500/30 text-[11px] px-1.5 py-0.2 rounded-full font-bold">—</span>
+          </button>
+          <button id="tab-promo" onclick="switchView('promo')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap cursor-pointer">
+            Promo Bulanan
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <div id="promo-load-banner" class="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-gold-200 bg-gold-50 px-4 py-3 text-xs text-gold-900">
+      <span id="promo-load-status" role="status">Memuat promo aktif…</span>
+      <button id="promo-retry" type="button" class="hidden font-bold underline underline-offset-2 cursor-pointer">Coba lagi</button>
+    </div>
+
+    <div id="unit-load-banner" class="mb-5 rounded-xl border border-royal-200 bg-royal-50 px-4 py-3 text-xs text-royal-900 no-print">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="unit-load-status" role="status">Memuat daftar unit Monard…</span>
+        <button id="unit-retry" type="button" onclick="loadSharedUnits()" class="hidden font-bold underline underline-offset-2 cursor-pointer">Muat ulang daftar</button>
+      </div>
+    </div>
+
+    <!-- VIEW 0: SITE PLAN INTERAKTIF -->
+    <section id="view-siteplan" class="space-y-5 no-print">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Header & Status Legend (3 Dot States Only) -->
+        <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-royal-900 text-white px-5 py-5 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800">
+          <div>
+            <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-gold-200">
+              <span>Masterplan Kavling</span>
+              <span>•</span>
+              <span>Cluster Monard</span>
+            </div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold tracking-tight text-white mt-0.5">
+              Site Plan &amp; Ketersediaan Unit
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Klik pada nomor kavling di peta untuk melihat detail spesifikasi unit dan membuka simulasi pembayaran.
+            </p>
+          </div>
+
+          <!-- Legend: Hanya 3 State Dot (Available, Sold, Hold) -->
+          <div aria-label="Legenda status unit" class="flex flex-wrap items-center gap-2.5 sm:gap-3 bg-white/10 backdrop-blur-xs border border-white/15 rounded-xl px-3.5 py-2.5 shrink-0">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-navy-950/50 border border-white/10">
+              <span class="w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-white shadow-xs shrink-0"></span>
+              <span class="text-xs font-semibold text-white">Available</span>
+              <span id="siteplan-count-available" class="text-[11px] font-extrabold px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-200 tabular-nums">—</span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-navy-950/50 border border-white/10">
+              <span class="w-3 h-3 rounded-full bg-rose-600 ring-2 ring-white shadow-xs shrink-0"></span>
+              <span class="text-xs font-semibold text-white">Sold</span>
+              <span id="siteplan-count-sold" class="text-[11px] font-extrabold px-1.5 py-0.5 rounded-md bg-rose-500/20 text-rose-200 tabular-nums">—</span>
+            </div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-navy-950/50 border border-white/10">
+              <span class="w-3 h-3 rounded-full bg-blue-600 ring-2 ring-white shadow-xs shrink-0"></span>
+              <span class="text-xs font-semibold text-white">Hold</span>
+              <span id="siteplan-count-hold" class="text-[11px] font-extrabold px-1.5 py-0.5 rounded-md bg-blue-500/20 text-blue-200 tabular-nums">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls: Tipe Kavling, Filter Blok & Zoom -->
+        <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <!-- Indikator Warna Tipe Kavling -->
+          <div class="flex flex-wrap items-center gap-3 text-xs text-slate-700">
+            <span class="font-bold uppercase tracking-wider text-[11px] text-slate-400">Tipe Kavling:</span>
+            <span class="inline-flex items-center gap-1.5 font-semibold">
+              <span class="w-3.5 h-3.5 rounded-sm border border-slate-500/50" style="background-color:#fa9678"></span>
+              <span>10 × 20 (LB 380)</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-semibold">
+              <span class="w-3.5 h-3.5 rounded-sm border border-slate-500/50" style="background-color:#7dbdf8"></span>
+              <span>9 × 17 (LB 200)</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-semibold">
+              <span class="w-3.5 h-3.5 rounded-sm border border-slate-500/50" style="background-color:#f7f27d"></span>
+              <span>8 × 15 &amp; 8 × 20 (LB 158)</span>
+            </span>
+          </div>
+
+          <!-- Filter Blok & Zoom -->
+          <div class="flex flex-wrap items-center gap-2.5 ml-auto">
+            <label for="siteplan-blok-filter" class="sr-only">Sorot Blok</label>
+            <select id="siteplan-blok-filter" onchange="handleSiteplanBlokFilter()" class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-navy-900 focus:border-royal-600 outline-none">
+              <option value="">Semua Blok (A1–B9)</option>
+              <option value="A1">Blok A1</option>
+              <option value="A2">Blok A2</option>
+              <option value="B1">Blok B1</option>
+              <option value="B2">Blok B2</option>
+              <option value="B3">Blok B3</option>
+              <option value="B5">Blok B5</option>
+              <option value="B6">Blok B6</option>
+              <option value="B7">Blok B7</option>
+              <option value="B8">Blok B8</option>
+              <option value="B9">Blok B9</option>
+            </select>
+
+            <div class="inline-flex items-center rounded-xl border border-slate-300 bg-white p-0.5 shadow-2xs">
+              <button type="button" onclick="adjustSiteplanZoom(-0.35)" aria-label="Perkecil peta" class="px-2.5 py-1 text-xs font-extrabold text-slate-700 hover:bg-slate-100 rounded-lg cursor-pointer">−</button>
+              <button type="button" id="siteplan-zoom-label" onclick="resetSiteplanZoom()" title="Reset ukuran peta" class="px-2.5 py-1 text-xs font-bold text-navy-900 hover:bg-slate-100 rounded-lg tabular-nums cursor-pointer">100%</button>
+              <button type="button" onclick="adjustSiteplanZoom(0.35)" aria-label="Perbesar peta" class="px-2.5 py-1 text-xs font-extrabold text-slate-700 hover:bg-slate-100 rounded-lg cursor-pointer">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map Canvas Viewport -->
+        <div id="siteplan-scroll-viewport" class="bg-slate-900/5 overflow-auto p-3 sm:p-6">
+          <div id="siteplan-stage" class="relative mx-auto rounded-2xl overflow-hidden shadow-lg border border-slate-300/80 bg-white transition-[width] duration-200" style="width: min(100%, 760px); aspect-ratio: 2881 / 3128;">
+            <picture>
+              <source srcset="/siteplan-monard.webp" type="image/webp" />
+              <img src="/siteplan-monard.jpg" alt="Site Plan Cluster Monard — The Armont Residences" width="2881" height="3128" class="block w-full h-full object-cover select-none pointer-events-none" draggable="false" />
+            </picture>
+            <svg id="siteplan-svg" viewBox="0 0 2881 3128" class="absolute inset-0 w-full h-full" role="group" aria-label="Peta interaktif kavling Cluster Monard">
+              <defs id="siteplan-svg-defs"></defs>
+              <g id="siteplan-plots-layer"></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty State apabila tidak ada unit Available / Hold -->
+    <div id="simulasi-empty-banner" class="hidden rounded-2xl border border-amber-200 bg-amber-50 p-6 text-center space-y-3 no-print">
+      <h3 class="text-base font-bold text-navy-900">Belum Ada Unit yang Dapat Disimulasikan</h3>
+      <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
+        Simulasi pembayaran hanya aktif untuk unit berstatus <strong>Available</strong> atau <strong>Hold</strong>. Silakan periksa ketersediaan kavling pada tab Site Plan.
+      </p>
+      <button type="button" onclick="switchView('siteplan')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold cursor-pointer">
+        Lihat Site Plan
+      </button>
+    </div>
+
+    <!-- VIEW 1: KALKULATOR SIMULASI -->
+    <div id="view-simulasi" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Sidebar: Controls & Unit Selection -->
+      <section class="lg:col-span-5 space-y-5 no-print">
+
+        <!-- Card 1: Pilih Unit Monard -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-royal-50 text-royal-800 border border-royal-100 flex items-center justify-center text-xs font-extrabold">1</span>
+              Pilih Unit Cluster Monard
+            </h2>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-gold-50 text-gold-700 border border-gold-200">
+              The Armont Residences
+            </span>
+          </div>
+
+          <!-- Filter Blok & Pencarian Cepat -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+            <div>
+              <label for="filter-blok" class="block text-xs font-semibold text-slate-600 mb-1">Filter Blok</label>
+              <select id="filter-blok" onchange="handleBlokChange()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-800 focus:bg-white focus:border-royal-600 focus:ring-2 focus:ring-royal-600/20 outline-none transition">
+                <option value="">Semua Blok</option>
+              </select>
+            </div>
+            <div>
+              <label for="search-unit" class="block text-xs font-semibold text-slate-600 mb-1">Cari Cepat Kode</label>
+              <div class="relative">
+                <input id="search-unit" type="text" oninput="handleSearchInput()" placeholder="Misal: B6/2, B3/8..." class="w-full rounded-xl border border-slate-300 bg-slate-50 pl-9 pr-3 py-2.5 text-sm text-slate-800 focus:bg-white focus:border-royal-600 focus:ring-2 focus:ring-royal-600/20 outline-none transition" />
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dropdown Kode Blok -->
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label for="select-unit" class="block text-xs font-semibold text-slate-600">
+                Unit Available &amp; Hold (<span id="filtered-count">0</span> unit)
+              </label>
+              <button type="button" onclick="switchView('siteplan')" class="text-[11px] font-semibold text-royal-700 hover:text-royal-900 underline underline-offset-2 cursor-pointer">
+                Pilih dari Site Plan
+              </button>
+            </div>
+            <select id="select-unit" onchange="handleUnitSelect()" class="w-full rounded-xl border-2 border-royal-600/40 bg-royal-50/40 px-3.5 py-2.5 text-sm font-bold text-navy-900 focus:border-royal-600 focus:ring-2 focus:ring-royal-600/20 outline-none transition">
+            </select>
+          </div>
+
+          <!-- Status Unit Terpilih -->
+          <div class="mt-3 flex items-center justify-between rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2 text-xs">
+            <span class="text-slate-500 font-medium">Status Ketersediaan</span>
+            <span id="spec-status-badge" class="inline-flex items-center gap-1.5 font-bold text-emerald-700">Available</span>
+          </div>
+
+          <!-- Spesifikasi Unit Ringkas -->
+          <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2.5 text-center">
+            <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/70">
+              <div class="text-[11px] font-medium text-slate-500">Luas Bangunan (LB)</div>
+              <div id="spec-lb" class="text-sm font-bold text-navy-900 mt-0.5">158 m²</div>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/70">
+              <div class="text-[11px] font-medium text-slate-500">Luas Tanah (LT)</div>
+              <div id="spec-lt" class="text-sm font-bold text-navy-900 mt-0.5">120 m²</div>
+            </div>
+            <div class="bg-gold-50/60 rounded-xl p-2.5 border border-gold-200/80">
+              <div class="text-[11px] font-medium text-gold-700">Harga PL (incl. PPn)</div>
+              <div id="spec-price-short" class="text-xs sm:text-sm font-extrabold text-navy-900 mt-0.5">Rp 4,87 M</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Promo Hadiah -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-gold-50 text-gold-700 border border-gold-200 flex items-center justify-center text-xs font-extrabold">2</span>
+              Promo Hadiah
+            </h2>
+            <span id="gift-promo-period" class="text-[11px] font-semibold text-gold-700"></span>
+          </div>
+
+          <div>
+            <label for="select-hadiah" class="block text-xs font-semibold text-slate-700 mb-1">Pilihan Hadiah</label>
+            <select id="select-hadiah" onchange="recalculateAll()" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold text-navy-900 focus:bg-white focus:border-royal-600 focus:ring-2 focus:ring-royal-600/20 outline-none transition">
+              <option value="conversion" selected>Konversi ke Diskon</option>
+              <option value="gift">Hadiah Langsung</option>
+            </select>
+          </div>
+
+          <!-- Dynamic Promo Info Banner -->
+          <div id="promo-info-box" class="mt-3.5 p-3 rounded-xl bg-gold-50/80 border border-gold-200 text-xs text-gold-900 flex items-start gap-2.5">
+            <svg class="w-4 h-4 text-gold-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path>
+            </svg>
+            <div id="promo-info-text" class="leading-relaxed">
+              Hadiah dikonversi menjadi tambahan diskon <strong>1,00%</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Pilih Cara Bayar -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2 mb-4">
+            <span class="w-6 h-6 rounded-lg bg-royal-50 text-royal-800 border border-royal-100 flex items-center justify-center text-xs font-extrabold">3</span>
+            Skema Cara Bayar
+          </h2>
+
+          <div id="payment-methods-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Card 4: Personalisasi Penawaran (Opsional) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2 mb-3">
+            <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-xs font-extrabold">4</span>
+            Personalisasi Penawaran (Opsional)
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="input-buyer" class="block text-xs font-semibold text-slate-600 mb-1">Nama Calon Pembeli</label>
+              <input id="input-buyer" type="text" oninput="updateOfferHeader()" placeholder="Contoh: Bpk. Hendra Wijaya" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-royal-600 focus:ring-2 focus:ring-royal-600/20 outline-none" />
+            </div>
+            <div>
+              <label for="input-sales" class="block text-xs font-semibold text-slate-600 mb-1">Marketing / Sales</label>
+              <input id="input-sales" type="text" oninput="updateOfferHeader()" placeholder="Contoh: Nadia - Sales Executive" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-royal-600 focus:ring-2 focus:ring-royal-600/20 outline-none" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Output Sheet Simulasi -->
+      <section class="lg:col-span-7 space-y-5 print-full">
+
+        <!-- Action Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm no-print">
+          <div class="text-xs text-slate-500 font-medium flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>Sesi independen multi-user • UTJ Rp 50.000.000</span>
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+            <button id="copy-offer" onclick="copyWhatsAppSummary()" disabled class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+              <span>Salin Ringkasan WhatsApp</span>
+            </button>
+            <button id="print-offer" onclick="window.print()" disabled class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+              </svg>
+              <span>Cetak / Simpan PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Quotation Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-shadow-none">
+          <!-- Header Banner -->
+          <div class="bg-gradient-to-r from-navy-900 via-royal-900 to-royal-800 text-white p-6 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-48 h-48 bg-gold-500/10 rounded-full -mr-16 -mt-16 pointer-events-none"></div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
+              <div>
+                <div class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-gold-200 font-bold">
+                  <span>The Armont Residences</span>
+                  <span>•</span>
+                  <span id="offer-promo-period">Promo belum terverifikasi</span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">
+                  Cluster Monard — Unit <span id="out-kode" class="text-gold-200">B6/2</span>
+                </h3>
+                <p id="out-specs-line" class="text-xs sm:text-sm text-blue-100 mt-1">
+                  Blok B6 No. 2 | LB 158 m² / LT 120 m²
+                </p>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm border border-gold-500/30 rounded-xl px-4 py-3 text-left sm:text-right shrink-0">
+                <div class="text-[11px] uppercase tracking-wider text-gold-200 font-semibold">Cara Bayar Terpilih</div>
+                <div id="out-cara-bayar" class="text-base sm:text-lg font-extrabold text-white mt-0.5">Cash Bertahap 12x</div>
+              </div>
+            </div>
+
+            <!-- Promo Badge in Banner -->
+            <div class="mt-4 flex flex-wrap items-center gap-2 relative z-10">
+              <span id="badge-hadiah-out" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold text-white">
+                Konversi Hadiah
+              </span>
+            </div>
+
+            <!-- Optional Buyer & Sales Bar -->
+            <div id="offer-meta-bar" class="hidden mt-4 pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs text-blue-100 relative z-10">
+              <div id="offer-buyer-text"></div>
+              <div id="offer-sales-text"></div>
+            </div>
+          </div>
+
+          <!-- Ringkasan Harga & Diskon -->
+          <div class="p-6 border-b border-slate-200">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Rincian Harga &amp; Potongan Diskon</h4>
+              <span id="out-total-saving-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Total Hemat 11,00% (Rp 536.178.940)
+              </span>
+            </div>
+
+            <div class="space-y-2.5 text-sm">
+              <div class="flex items-center justify-between py-1">
+                <span class="text-slate-600 font-medium">Harga Price List (incl. PPn)</span>
+                <span id="out-harga-pl" class="font-bold text-navy-900">Rp 4.874.354.000</span>
+              </div>
+
+              <div class="flex items-center justify-between py-1">
+                <span class="text-slate-600">
+                  Diskon Utama (<span id="out-disc-utama-pct" class="font-bold text-emerald-700">10,00%</span>)
+                </span>
+                <span id="out-disc-utama-nominal" class="font-semibold text-emerald-600">- Rp 487.435.400</span>
+              </div>
+
+              <div id="row-add-disc" class="flex items-center justify-between py-1">
+                <span class="text-slate-600">
+                  Add Disc — Hadiah (<span id="out-add-disc-pct" class="font-bold text-emerald-700">1,00%</span>)
+                </span>
+                <span id="out-add-disc-nominal" class="font-semibold text-emerald-600">- Rp 48.743.540</span>
+              </div>
+
+              <div id="row-direct-gift" class="hidden flex items-center justify-between gap-3 py-1.5 px-3 rounded-xl bg-gold-50 border border-gold-200 text-xs">
+                <span class="font-semibold text-gold-900">Bonus Hadiah Langsung</span>
+                <span id="out-gift-name" class="font-extrabold text-right break-words min-w-0 text-gold-700"></span>
+              </div>
+
+              <div id="row-harga-stlh-disc" class="hidden flex items-center justify-between pt-2.5 mt-1 border-t border-slate-200">
+                <span class="text-slate-700 font-semibold">Harga Stlh Disc</span>
+                <span id="out-harga-stlh-disc" class="font-bold text-navy-900"></span>
+              </div>
+
+              <div id="row-ppn-dtp" class="hidden flex items-center justify-between py-1">
+                <span class="text-slate-600">
+                  PPN DTP <span class="text-[11px] text-slate-400">(Harga Stlh Disc &lt; Rp 5.550.000.000)</span>
+                </span>
+                <span id="out-ppn-dtp-nominal" class="font-semibold text-emerald-600"></span>
+              </div>
+
+              <div class="flex items-center justify-between pt-3.5 mt-1 border-t-2 border-dashed border-slate-200">
+                <div>
+                  <span id="out-harga-net-label" class="text-base font-extrabold text-navy-900">Harga Stlh Disc (Nett)</span>
+                  <div id="out-harga-net-note" class="text-[11px] text-slate-400">Dasar perhitungan DP, angsuran bertahap &amp; plafon KPR</div>
+                </div>
+                <span id="out-harga-net" class="text-xl sm:text-2xl font-extrabold text-royal-800">Rp 4.338.175.060</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel Tahapan Pembayaran -->
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Tahapan / Jadwal Pembayaran</h4>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">UTJ: Rp 50.000.000</span>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <th class="py-3 px-4">Keterangan Tahapan</th>
+                    <th class="py-3 px-4 whitespace-nowrap">Jatuh Tempo</th>
+                    <th class="py-3 px-4 text-right">Nominal Pembayaran</th>
+                  </tr>
+                </thead>
+                <tbody id="schedule-tbody" class="divide-y divide-slate-100 text-sm">
+                  <!-- Populated dynamically -->
+                </tbody>
+                <tfoot>
+                  <tr class="bg-royal-50/70 border-t-2 border-royal-200 font-bold text-navy-900">
+                    <td id="out-schedule-total-label" class="py-3.5 px-4" colspan="2">Total Pembayaran (Sesuai Harga Stlh Disc)</td>
+                    <td id="out-schedule-total" class="py-3.5 px-4 text-right text-royal-800">Rp 4.338.175.060</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulasi Cicilan KPR Card (Anuitas PMT) -->
+        <div id="kpr-simulation-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 print-shadow-none">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+            <div>
+              <div class="flex items-center gap-2">
+                <h4 class="text-base font-bold text-navy-900">Simulasi Angsuran KPR Bulanan (Anuitas)</h4>
+                <span id="kpr-mode-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                  Referensi KPR
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">
+                Plafon KPR (90% dari Harga Nett): <strong id="out-plafon-kpr" class="text-navy-900">Rp 3.904.357.554</strong>
+              </p>
+            </div>
+
+            <!-- Suku Bunga Control -->
+            <div class="flex flex-col sm:items-end gap-1.5 no-print">
+              <label for="input-bunga" class="text-xs font-semibold text-slate-600">Bunga KPR (% / tahun)</label>
+              <div class="flex items-center gap-1.5">
+                <div class="relative w-24">
+                  <input id="input-bunga" type="number" step="0.1" min="0.1" max="25" value="3.0" oninput="recalculateAll()" class="w-full rounded-xl border border-slate-300 bg-slate-50 pr-7 pl-3 py-1.5 text-sm font-bold text-navy-900 text-right focus:bg-white focus:border-royal-600 outline-none" />
+                  <span class="absolute right-2.5 top-1.5 text-sm font-semibold text-slate-400">%</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="setBungaPreset(3.0)" class="px-2 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-royal-50 hover:text-royal-700 text-slate-600 transition cursor-pointer">3.0%</button>
+                  <button type="button" onclick="setBungaPreset(4.5)" class="px-2 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-royal-50 hover:text-royal-700 text-slate-600 transition cursor-pointer">4.5%</button>
+                  <button type="button" onclick="setBungaPreset(5.5)" class="px-2 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-royal-50 hover:text-royal-700 text-slate-600 transition cursor-pointer">5.5%</button>
+                  <button type="button" onclick="setBungaPreset(6.5)" class="px-2 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-royal-50 hover:text-royal-700 text-slate-600 transition cursor-pointer">6.5%</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Print-only bunga display -->
+            <div class="hidden print:block text-right text-xs">
+              <span class="text-slate-500">Asumsi Bunga KPR:</span>
+              <strong id="print-bunga-val" class="text-navy-900">3,00% / tahun</strong>
+            </div>
+          </div>
+
+          <div id="non-kpr-notice" class="mt-4 p-3 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900">
+            Catatan: Cara bayar aktif adalah <strong id="notice-method-name">Cash Bertahap 12x</strong>. Estimasi cicilan KPR di bawah ini ditampilkan sebagai referensi apabila unit dibiayai skema KPR 90%.
+          </div>
+
+          <!-- Tenor Cards Grid (10, 15, 20, 25 Tahun) -->
+          <div id="kpr-tenor-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-4">
+            <!-- Populated dynamically -->
+          </div>
+
+          <p class="text-[11px] text-slate-400 mt-4 leading-relaxed">
+            * Perhitungan menggunakan rumus anuitas <code class="text-slate-500">PMT(bunga/12, tenor*12, -plafonKPR)</code> dan suku bunga yang dipilih. Nilai aktual mengikuti persetujuan bank rekanan.
+          </p>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- VIEW 2: PERBANDINGAN SEMUA CARA BAYAR -->
+    <div id="view-compare" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-gold-600">Matriks Perbandingan Skema Pembayaran</div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-navy-900 mt-0.5">
+              Unit <span id="cmp-unit-kode" class="text-royal-700">B6/2</span> — Harga PL <span id="cmp-unit-price">Rp 4.874.354.000</span>
+            </h2>
+            <p id="cmp-promo-subtitle" class="text-xs sm:text-sm text-slate-500 mt-1">
+              Memuat rincian promo…
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="switchView('simulasi')" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+              ← Kembali ke Kalkulator
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-5 overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-navy-900 text-white text-[11px] font-bold uppercase tracking-wider">
+                <th class="py-3.5 px-4">Cara Bayar</th>
+                <th class="py-3.5 px-3 text-right">Disc Utama</th>
+                <th class="py-3.5 px-3 text-right">Total Disc</th>
+                <th class="py-3.5 px-4 text-right">Harga Nett</th>
+                <th class="py-3.5 px-4 text-right">DP / Tahap Awal (-UTJ)</th>
+                <th class="py-3.5 px-4 text-right">Pelunasan / Plafon / Angs.</th>
+                <th class="py-3.5 px-4 text-center">Pilih</th>
+              </tr>
+            </thead>
+            <tbody id="compare-tbody" class="divide-y divide-slate-200">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: KELOLA MASTER DATA UNIT (ADMIN) -->
+    <div id="view-admin" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+          <div>
+            <h2 class="text-lg font-bold text-navy-900">Master Data Unit — Cluster Monard (The Armont Residences)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Kelola daftar unit, luas bangunan/tanah, dan harga price list. Diskon semua unit diatur di <button type="button" onclick="switchView('promo')" class="font-semibold text-royal-700 underline underline-offset-2 cursor-pointer">Promo Bulanan</button>.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button data-unit-write onclick="openUnitModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-royal-600 hover:bg-royal-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+              <span>+ Tambah Unit</span>
+            </button>
+            <button data-unit-write onclick="toggleImportPanel()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition cursor-pointer">
+              <span>Import JSON</span>
+            </button>
+            <button data-unit-write onclick="requestResetDefault()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
+              <span>Reset Default</span>
+            </button>
+            <button id="unit-export" disabled onclick="exportUnitsJSON()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+              <span>Export JSON</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="mt-4 rounded-xl border border-royal-200 bg-royal-50 px-4 py-3 text-xs text-royal-900">
+          Perubahan yang disimpan berlaku untuk semua pengunjung. Data lama di browser ini dapat ditinjau melalui <strong>Import JSON</strong>.
+        </p>
+
+        <!-- Inline Confirm Reset Banner -->
+        <div id="reset-confirm-banner" class="hidden mt-4 p-4 rounded-xl bg-rose-50 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm text-rose-800 font-medium">
+            Kembalikan daftar publik ke data bawaan Cluster Monard (77 kavling)? Perubahan kustom akan diganti untuk semua pengunjung.
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button data-unit-write onclick="confirmResetDefault()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer">Ya, Reset Data</button>
+            <button onclick="cancelResetDefault()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold cursor-pointer">Batal</button>
+          </div>
+        </div>
+
+        <!-- Import Panel -->
+        <div id="import-panel" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-navy-900">Import Master Data Unit (JSON Array)</h3>
+            <button onclick="toggleImportPanel()" class="text-xs text-slate-500 hover:text-slate-800 cursor-pointer">Tutup ✕</button>
+          </div>
+          <p class="text-xs text-slate-500">
+            Tempelkan array JSON unit dengan format <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">[{"kode":"B3/2","blok":"B3","no":2,"lb":200,"lt":153,"price":6794922000}]</code>
+          </p>
+          <p class="text-xs text-rose-800"><strong>Import mengganti seluruh daftar publik.</strong> Sertakan unit lama dan unit baru yang ingin dipertahankan.</p>
+          <textarea id="import-textarea" rows="5" placeholder='[{"kode":"B10/1","blok":"B10","no":1,"lb":200,"lt":153,"price":6850000000}]' class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono bg-white focus:border-royal-600 outline-none"></textarea>
+          <p id="import-error" role="alert" class="hidden text-xs text-rose-600 font-semibold"></p>
+          <p id="import-status" role="status" class="hidden text-xs text-slate-600"></p>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button data-unit-write onclick="loadLegacyUnits()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-navy-900 cursor-pointer">Muat data lama dari browser ini</button>
+            <button data-unit-write onclick="processImportData()" class="px-4 py-2 rounded-xl bg-royal-600 hover:bg-royal-700 text-white text-xs font-semibold cursor-pointer">Proses &amp; Simpan Data</button>
+          </div>
+        </div>
+
+        <!-- Admin Table Filter -->
+        <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto">
+            <input id="admin-search" type="text" oninput="renderAdminTable()" placeholder="Cari kode blok (misal A1, B6/2, B9)..." class="w-full sm:w-72 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-royal-600 outline-none" />
+            <select id="admin-status-filter" onchange="renderAdminTable()" aria-label="Filter status unit" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 focus:border-royal-600 outline-none">
+              <option value="">Semua Status</option>
+              <option value="available">Available</option>
+              <option value="hold">Hold</option>
+              <option value="sold">Sold</option>
+              <option value="hold_developer">Hold Developer</option>
+            </select>
+          </div>
+          <div class="text-xs text-slate-500">
+            Menampilkan <strong id="admin-table-count" class="text-navy-900">—</strong> unit Monard tersimpan
+          </div>
+        </div>
+
+        <!-- Master Data Table -->
+        <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase">
+                <th class="py-3 px-3">Kode Blok</th>
+                <th class="py-3 px-3">Blok / No</th>
+                <th class="py-3 px-3">LB / LT</th>
+                <th class="py-3 px-3 text-right">Harga PL (incl. PPn)</th>
+                <th class="py-3 px-3">Status</th>
+                <th class="py-3 px-3 text-center w-16">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tbody" class="divide-y divide-slate-100">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGIN ADMIN -->
+    <section id="view-login" class="hidden no-print">
+      <div class="mx-auto max-w-md space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="text-lg font-bold text-navy-900">Masuk Admin</h2>
+        <p id="promo-auth-status" role="status" class="text-xs leading-relaxed text-slate-700">Memeriksa sesi…</p>
+        <form id="promo-login" class="hidden space-y-2.5">
+          <label class="block text-xs font-semibold text-slate-700">Email admin
+            <input id="promo-email" type="email" required autocomplete="username" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+          </label>
+          <label class="block text-xs font-semibold text-slate-700">Kata sandi
+            <input id="promo-password" type="password" required autocomplete="current-password" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+          </label>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="submit" class="rounded-lg bg-navy-900 px-3 py-2 text-xs font-semibold text-white">Masuk</button>
+            <button id="promo-recover" type="button" class="text-xs font-semibold text-royal-700 underline underline-offset-2">Lupa kata sandi</button>
+          </div>
+        </form>
+        <form id="promo-set-password" class="hidden space-y-2.5">
+          <label class="block text-xs font-semibold text-slate-700">Kata sandi baru
+            <input id="promo-new-password" type="password" required minlength="8" autocomplete="new-password" class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+          </label>
+          <button type="submit" class="rounded-lg bg-navy-900 px-3 py-2 text-xs font-semibold text-white">Simpan Kata Sandi</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 4: PROMO BULANAN (ADMIN) -->
+    <section id="view-promo" class="hidden no-print">
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div class="bg-navy-900 px-5 py-5 text-white sm:px-7 sm:py-6">
+          <p class="text-[11px] font-bold uppercase tracking-widest text-gold-200">Pengaturan penawaran</p>
+          <h2 class="mt-1 text-xl font-extrabold">Promo Bulanan</h2>
+          <p class="mt-1 max-w-xl text-sm text-slate-300">Atur satu promo untuk seluruh unit Monard. Setelah dipublikasikan, promo ini menggantikan promo aktif di kalkulator dan perbandingan.</p>
+        </div>
+        <div class="grid gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <form id="promo-editor" class="min-w-0">
+            <fieldset id="promo-fields" disabled class="space-y-5 disabled:opacity-75">
+              <div class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+                <label class="block text-xs font-semibold text-slate-700">
+                  Periode promo
+                  <input id="promo-period" type="month" required class="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy-900">
+                </label>
+                <label class="block text-xs font-semibold text-slate-700">
+                  Nama hadiah
+                  <input id="promo-gift" required maxlength="100" placeholder="Contoh: Tur Jepang" class="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy-900">
+                </label>
+              </div>
+              <label class="block max-w-xs text-xs font-semibold text-slate-700">
+                Konversi hadiah ke diskon (%)
+                <input id="promo-conversion" type="number" required step="0.01" min="0" max="100" class="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy-900">
+                <span class="mt-1.5 block font-normal text-slate-500">Hanya berlaku jika pembeli memilih diskon, bukan hadiah langsung.</span>
+              </label>
+              <div class="border-t border-slate-200 pt-4">
+                <h3 class="text-sm font-bold text-navy-900">Diskon utama per cara bayar (%)</h3>
+                <div id="promo-discount-fields" class="mt-3 grid gap-3 sm:grid-cols-2"></div>
+              </div>
+            </fieldset>
+            <div class="mt-5 flex flex-wrap items-center gap-3">
+              <button id="promo-publish" type="submit" disabled aria-describedby="promo-publish-hint" class="rounded-xl bg-royal-600 px-4 py-2.5 text-sm font-bold text-white enabled:hover:bg-royal-700 disabled:cursor-not-allowed disabled:opacity-50">Publikasikan Promo</button>
+              <span id="promo-publish-hint" role="status" class="text-xs text-slate-600">Tunggu hingga promo aktif berhasil dimuat.</span>
+            </div>
+            <p id="promo-save-status" role="status" class="mt-3 text-sm font-medium text-navy-900 empty:hidden"></p>
+          </form>
+
+          <aside class="h-fit space-y-4 rounded-xl border border-gold-200 bg-gold-50/70 p-4">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-gold-700">Promo aktif</p>
+              <p id="promo-active-label" class="mt-1 break-words text-sm font-semibold text-navy-900">Memuat promo…</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Add/Edit Unit -->
+  <div id="unit-modal" class="fixed inset-0 z-50 hidden bg-navy-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 id="modal-title" class="text-base font-bold text-navy-900">Tambah / Edit Unit Monard</h3>
+        <button onclick="closeUnitModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold cursor-pointer">✕</button>
+      </div>
+      <form id="unit-form" onsubmit="saveUnitForm(event)" class="mt-4 space-y-3 text-xs">
+        <input type="hidden" id="edit-original-kode" />
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">Kode Blok *</label>
+            <input id="form-kode" type="text" required maxlength="64" placeholder="B6/2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">Blok *</label>
+            <input id="form-blok" type="text" required maxlength="64" placeholder="B6" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">No. Unit *</label>
+            <input id="form-no" type="number" required min="1" placeholder="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">LB (m²) *</label>
+            <input id="form-lb" type="number" required step="any" value="158" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">LT (m²) *</label>
+            <input id="form-lt" type="number" required step="any" value="120" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">Subsidi KPR (%)</label>
+            <input id="form-subsidi-kpr" type="number" min="0" max="100" step="0.01" value="0" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="form-status" class="block font-semibold text-slate-600 mb-1">Status Unit *</label>
+            <select id="form-status" onchange="handleModalStatusChange()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-navy-900">
+              <option value="available">Available (Dot Hijau)</option>
+              <option value="hold">Hold (Dot Biru)</option>
+              <option value="sold">Sold (Dot Merah)</option>
+              <option value="hold_developer">Hold Developer (Diarsir)</option>
+            </select>
+          </div>
+          <div>
+            <label id="form-price-label" for="form-price" class="block font-semibold text-slate-600 mb-1">Harga Price List incl. PPn (Rp) *</label>
+            <input id="form-price" type="number" required min="1" placeholder="4874354000" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold tabular-nums" />
+          </div>
+        </div>
+        <p id="form-price-hint" class="text-[11px] text-slate-500">Wajib lebih dari Rp 0 untuk status Available atau Hold. Isi 0 bila harga belum dirilis pada Hold Developer.</p>
+
+        <p id="unit-form-error" role="alert" class="hidden text-xs text-rose-600 font-semibold"></p>
+        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <!-- Tombol Hapus (Hold 2s to Confirm) — hanya muncul saat Edit -->
+          <div id="modal-delete-wrap" class="hidden flex flex-col gap-1">
+            <button
+              id="modal-delete-btn"
+              type="button"
+              data-unit-write
+              class="relative overflow-hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100 font-semibold text-xs select-none touch-none cursor-pointer"
+            >
+              <span id="modal-delete-fill" class="pointer-events-none absolute inset-y-0 left-0 bg-rose-600/25" style="width: 0%;"></span>
+              <svg class="w-3.5 h-3.5 relative z-10 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+              </svg>
+              <span id="modal-delete-label" class="relative z-10 tabular-nums">Tahan 2 dtk untuk Hapus</span>
+            </button>
+            <span id="modal-delete-hint" class="hidden text-[11px] text-rose-600 font-medium">Tahan penuh selama 2 detik untuk menghapus.</span>
+          </div>
+
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeUnitModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold cursor-pointer">Batal</button>
+            <button type="submit" data-unit-write class="px-4 py-2 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-semibold cursor-pointer">Simpan Unit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pop-up Modal Detail Kavling pada Site Plan -->
+  <div id="siteplan-modal" class="fixed inset-0 z-50 hidden bg-navy-950/65 backdrop-blur-xs flex items-center justify-center p-4 no-print" onclick="handleSiteplanBackdropClick(event)">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full overflow-hidden">
+      <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-royal-900 text-white px-5 py-4 flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="sp-modal-tipe" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-gold-500/20 text-gold-200 border border-gold-400/30">Tipe 9 × 17</span>
+            <span id="sp-modal-status-badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/15 text-white">Available</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold mt-2 tracking-tight">
+            Unit <span id="sp-modal-kode" class="text-gold-200">B2/1</span>
+          </h3>
+          <p id="sp-modal-sub" class="text-xs text-slate-300 mt-0.5">Blok B2 • Nomor 1 — Cluster Monard</p>
+        </div>
+        <button type="button" onclick="closeSiteplanModal()" aria-label="Tutup detail unit" class="text-slate-300 hover:text-white text-lg font-bold leading-none p-1 cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+            <div class="text-[11px] font-semibold text-slate-500">Luas Bangunan (LB)</div>
+            <div id="sp-modal-lb" class="text-base font-extrabold text-navy-900 mt-0.5 tabular-nums">—</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+            <div class="text-[11px] font-semibold text-slate-500">Luas Tanah (LT)</div>
+            <div id="sp-modal-lt" class="text-base font-extrabold text-navy-900 mt-0.5 tabular-nums">—</div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-gold-50/70 border border-gold-200 p-3.5 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-semibold text-gold-700 uppercase tracking-wider">Harga Price List (incl. PPn)</div>
+            <div id="sp-modal-price" class="text-lg font-extrabold text-navy-900 mt-0.5 tabular-nums">Rp —</div>
+          </div>
+        </div>
+
+        <p id="sp-modal-notice" class="hidden rounded-xl bg-slate-100 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-600 leading-relaxed">
+          Simulasi pembayaran hanya tersedia untuk unit dengan status <strong>Available</strong> atau <strong>Hold</strong>.
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
+          <button id="sp-modal-admin-edit" type="button" class="hidden text-xs font-semibold text-royal-700 hover:text-royal-900 underline underline-offset-2 cursor-pointer">
+            Edit di Master Data
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeSiteplanModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+              Tutup
+            </button>
+            <button id="sp-modal-simulate" type="button" onclick="simulateFromSiteplanModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-royal-600 hover:bg-royal-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">
+              <span>Simulasi</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Three-Dot Menu untuk Master Data Unit -->
+  <div id="unit-action-menu" role="menu" class="fixed z-50 hidden w-52 rounded-xl border border-slate-200 bg-white shadow-xl py-1.5 text-xs text-slate-800 no-print">
+    <button id="action-menu-edit" type="button" role="menuitem" class="w-full px-3.5 py-2 text-left font-semibold text-navy-900 hover:bg-slate-100 flex items-center justify-between cursor-pointer">
+      <span>Edit</span>
+      <span class="text-[11px] text-slate-400">Detail &amp; Hapus</span>
+    </button>
+    <div class="my-1 border-t border-slate-100"></div>
+    <div id="action-menu-setto-group" class="relative">
+      <button id="action-menu-setto-trigger" type="button" aria-expanded="false" class="w-full px-3.5 py-2 text-left font-semibold text-slate-700 hover:bg-slate-100 flex items-center justify-between gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+        <span>Set To</span>
+        <span id="action-menu-setto-hint" class="text-[11px] text-slate-400">▾</span>
+      </button>
+      <div id="action-menu-setto-list" class="hidden bg-slate-50/90 border-t border-slate-100 py-1">
+        <button type="button" data-set-status="available" class="w-full pl-6 pr-3.5 py-1.5 text-left font-semibold text-slate-700 hover:bg-royal-50 hover:text-royal-900 flex items-center justify-between cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">
+          <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Available</span>
+          <span data-status-mark class="text-[11px] text-slate-400"></span>
+        </button>
+        <button type="button" data-set-status="hold" class="w-full pl-6 pr-3.5 py-1.5 text-left font-semibold text-slate-700 hover:bg-royal-50 hover:text-royal-900 flex items-center justify-between cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">
+          <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>Hold</span>
+          <span data-status-mark class="text-[11px] text-slate-400"></span>
+        </button>
+        <button type="button" data-set-status="sold" class="w-full pl-6 pr-3.5 py-1.5 text-left font-semibold text-slate-700 hover:bg-royal-50 hover:text-royal-900 flex items-center justify-between cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed">
+          <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>Sold</span>
+          <span data-status-mark class="text-[11px] text-slate-400"></span>
+        </button>
+        <div class="my-1 border-t border-slate-200/70"></div>
+        <button id="action-menu-edit-hold-dev" type="button" class="w-full pl-6 pr-3.5 py-1.5 text-left font-semibold text-slate-700 hover:bg-royal-50 hover:text-royal-900 flex items-center justify-between gap-2 cursor-pointer">
+          <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-xs badge-hatch-swatch border border-slate-400"></span>Hold Developer</span>
+          <span class="text-[11px] text-royal-700 font-medium">via Edit</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script src="/promo-admin.js"></script>
+  <script>
+    const LEGACY_UNIT_STORAGE_KEY = 'monard_armont_units_v1';
+    const UTJ_NOMINAL = 50000000; // UTJ Monard = Rp 50.000.000
+    const PPN_DTP_THRESHOLD = 5550000000; // PPN DTP berlaku bila Harga Stlh Disc < Rp 5.550.000.000
+    const PPN_DTP_NOMINAL = 220000000;    // Potongan PPN DTP = Rp 220.000.000
+
+    // Hitung PPN DTP & harga nett akhir dari Harga Stlh Disc
+    function applyPpnDtp(hargaStlhDisc) {
+      const ppnDtp = hargaStlhDisc > 0 && hargaStlhDisc < PPN_DTP_THRESHOLD ? PPN_DTP_NOMINAL : 0;
+      return { ppnDtp, hargaNet: hargaStlhDisc - ppnDtp };
+    }
+
+    const {
+      DEFAULT_PROMO,
+      PAYMENT_METHODS,
+      SITEPLAN_ISLANDS,
+      SITEPLAN_PLOTS,
+      UNIT_STATUS_META,
+      getAdminAuthHeaders,
+      initializePromo,
+      isSimulatableUnit,
+      promoPeriodLabel,
+      validateUnits
+    } = MonardPromo;
+
+    const KPR_TENORS = [10, 15, 20, 25];
+    const HOLD_DELETE_MS = 2000;
+
+    let unitsData = [];
+    let selectedKode = 'B2/1';
+    let selectedMethod = 'Cash Bertahap 12x';
+    let lastCalculation = null;
+    let activePromo = DEFAULT_PROMO;
+    let promoVerified = false;
+    let canEditUnits = false;
+    let unitRevision = null;
+    let activeView = 'siteplan';
+    let loadingUnits = false;
+    let savingUnits = false;
+    let unitListStale = false;
+    let siteplanZoom = 1;
+    let siteplanModalKode = null;
+    let activeActionKode = null;
+    let activeActionAnchor = null;
+    let holdDeleteTimer = null;
+
+    function getSimulatableUnits() {
+      return unitsData.filter(isSimulatableUnit);
+    }
+
+    function renderStatusPill(status, darkBg = false) {
+      const label = UNIT_STATUS_META[status]?.label || status;
+      if (status === 'available') {
+        return darkBg
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>${label}</span>`
+          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>${label}</span>`;
+      }
+      if (status === 'hold') {
+        return darkBg
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-500/25 text-blue-200 border border-blue-400/40"><span class="w-2 h-2 rounded-full bg-blue-400"></span>${label}</span>`
+          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200"><span class="w-2 h-2 rounded-full bg-blue-600"></span>${label}</span>`;
+      }
+      if (status === 'sold') {
+        return darkBg
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/25 text-rose-200 border border-rose-400/40"><span class="w-2 h-2 rounded-full bg-rose-400"></span>${label}</span>`
+          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200"><span class="w-2 h-2 rounded-full bg-rose-600"></span>${label}</span>`;
+      }
+      return darkBg
+        ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-500/30 text-slate-200 border border-slate-400/40"><span class="w-2.5 h-2.5 rounded-xs badge-hatch-swatch border border-slate-400"></span>${label}</span>`
+        : `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-300"><span class="w-2.5 h-2.5 rounded-xs badge-hatch-swatch border border-slate-400"></span>${label}</span>`;
+    }
+
+    /**
+     * Format Rupiah Indonesia tanpa desimal
+     */
+    function formatRupiah(amount) {
+      if (isNaN(amount) || amount === null) return 'Rp 0';
+      const rounded = Math.round(amount);
+      return 'Rp ' + rounded.toLocaleString('id-ID');
+    }
+
+    /**
+     * Format Miliar ringkas untuk kartu spesifikasi
+     */
+    function formatShortMiliar(amount) {
+      if (!amount) return 'Rp 0';
+      const miliar = amount / 1000000000;
+      return 'Rp ' + miliar.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' M';
+    }
+
+    /**
+     * Format Persentase (misal 0.155 -> 15,50%)
+     */
+    function formatPercent(decimalVal) {
+      return (decimalVal * 100).toLocaleString('id-ID', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }) + '%';
+    }
+
+    /**
+     * Rumus Excel PMT(rate, nper, -pv)
+     */
+    function calculatePMT(annualRatePct, years, principal) {
+      const nper = years * 12;
+      if (principal <= 0 || nper <= 0) return 0;
+      const monthlyRate = (annualRatePct / 100) / 12;
+      if (monthlyRate === 0) return principal / nper;
+      const factor = Math.pow(1 + monthlyRate, nper);
+      return (principal * (monthlyRate * factor)) / (factor - 1);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[m]);
+    }
+
+    function getPaymentDiscountRate(method) {
+      return (activePromo.discounts[method] ?? 0) / 10000;
+    }
+
+    function applyActivePromo(promo, verified) {
+      activePromo = promo;
+      promoVerified = verified;
+      const period = promoPeriodLabel(promo.period);
+      const label = `${verified ? 'Promo aktif' : 'Contoh promo'} · ${period}`;
+      document.getElementById('header-promo-period').textContent = label;
+      document.getElementById('gift-promo-period').textContent = period;
+      document.getElementById('offer-promo-period').textContent = label;
+      document.getElementById('copy-offer').disabled = !verified || getSimulatableUnits().length === 0;
+      document.getElementById('print-offer').disabled = !verified || getSimulatableUnits().length === 0;
+      const giftOptions = document.getElementById('select-hadiah').options;
+      giftOptions[0].textContent = `Konversi ke Diskon (+${formatPercent(promo.conversionBps / 10000)})`;
+      giftOptions[1].textContent = promo.giftName;
+      recalculateAll();
+      if (!document.getElementById('view-compare').classList.contains('hidden')) renderComparisonMatrix();
+    }
+
+    function showUnitMessage(id, message = '') {
+      const element = document.getElementById(id);
+      element.textContent = message;
+      element.classList.toggle('hidden', !message);
+    }
+
+    function showUnitLoadStatus(message, retry = false) {
+      document.getElementById('unit-load-banner').classList.toggle('hidden', !message);
+      document.getElementById('unit-load-status').textContent = message;
+      document.getElementById('unit-retry').classList.toggle('hidden', !retry);
+    }
+
+    function canWriteUnits() {
+      return canEditUnits && unitRevision !== null && !loadingUnits && !savingUnits && !unitListStale;
+    }
+
+    function syncUnitControls() {
+      document.getElementById('unit-export').disabled = unitRevision === null || unitListStale;
+      document.querySelectorAll('[data-unit-write]').forEach(button => { button.disabled = !canWriteUnits(); });
+    }
+
+    function syncSimulasiAvailabilityView() {
+      const hasSimulatable = getSimulatableUnits().length > 0;
+      const inCalcOrCompare = activeView === 'simulasi' || activeView === 'compare';
+      const showEmpty = unitRevision !== null && inCalcOrCompare && !hasSimulatable;
+      document.getElementById('simulasi-empty-banner').classList.toggle('hidden', !showEmpty);
+      if (activeView === 'simulasi') {
+        document.getElementById('view-simulasi').classList.toggle('hidden', unitRevision === null || !hasSimulatable);
+      }
+      if (activeView === 'compare') {
+        document.getElementById('view-compare').classList.toggle('hidden', unitRevision === null || !hasSimulatable);
+      }
+      document.getElementById('copy-offer').disabled = !promoVerified || !hasSimulatable;
+      document.getElementById('print-offer').disabled = !promoVerified || !hasSimulatable;
+    }
+
+    function applyUnitList(result, nextSelection = selectedKode) {
+      if (!Number.isInteger(result?.revision) || result.revision < 1) throw new Error('Versi daftar unit tidak valid.');
+      unitsData = validateUnits(result.units);
+      unitRevision = result.revision;
+      unitListStale = false;
+      selectedKode = nextSelection;
+      document.getElementById('unit-count-badge').textContent = unitsData.length;
+      renderSiteplan();
+      if (siteplanModalKode && !document.getElementById('siteplan-modal').classList.contains('hidden')) {
+        openSiteplanModal(siteplanModalKode);
+      }
+      populateBlokFilter();
+      populateUnitDropdown();
+      recalculateAll();
+      if (activeView === 'admin') renderAdminTable();
+      if (activeView === 'compare') renderComparisonMatrix();
+      syncSimulasiAvailabilityView();
+    }
+
+    async function loadSharedUnits() {
+      if (loadingUnits || savingUnits) return;
+      loadingUnits = true;
+      syncUnitControls();
+      showUnitLoadStatus('Memuat daftar unit Monard…');
+      try {
+        const response = await fetch('/api/units', { cache: 'no-store', signal: AbortSignal.timeout(12000) });
+        if (!response.ok) throw new Error();
+        applyUnitList(await response.json());
+        showUnitLoadStatus('');
+      } catch {
+        showUnitLoadStatus('Daftar unit bersama belum bisa dimuat.', true);
+      } finally {
+        loadingUnits = false;
+        syncUnitControls();
+      }
+    }
+
+    async function publishUnits(change, nextSelection) {
+      if (!canWriteUnits()) return false;
+      savingUnits = true;
+      syncUnitControls();
+      try {
+        const authHeaders = await getAdminAuthHeaders().catch(() => ({}));
+        const response = await fetch('/api/units', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', ...authHeaders },
+          body: JSON.stringify({ ...change, revision: unitRevision }),
+          signal: AbortSignal.timeout(15000)
+        }).catch(() => { throw new Error('Penyimpanan belum terkonfirmasi. Muat ulang daftar untuk memeriksa perubahan.'); });
+        const result = await response.json().catch(() => null);
+        if (response.status === 409) {
+          unitListStale = true;
+          closeUnitModal();
+          cancelResetDefault();
+          showUnitLoadStatus('Daftar sudah diubah dari sesi lain. Muat ulang sebelum menyimpan lagi.', true);
+        }
+        if (!response.ok) throw new Error(result?.error || 'Perubahan tidak bisa disimpan. Coba lagi.');
+        applyUnitList(result, nextSelection);
+        showUnitLoadStatus('');
+        return true;
+      } finally {
+        savingUnits = false;
+        syncUnitControls();
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toastEl = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = msg;
+      toastEl.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    /**
+     * Site Plan Interaktif (SVG Overlay + Pop-up Modal)
+     */
+    function initSiteplanSvgDefs() {
+      const defs = document.getElementById('siteplan-svg-defs');
+      if (!defs || defs.childNodes.length > 0) return;
+
+      let clipsMarkup = '';
+      for (const [id, island] of Object.entries(SITEPLAN_ISLANDS)) {
+        if (island.type === 'path') {
+          clipsMarkup += `<clipPath id="sp-clip-${id}"><path d="${island.d}" /></clipPath>`;
+        } else {
+          clipsMarkup += `<clipPath id="sp-clip-${id}"><rect x="${island.x}" y="${island.y}" width="${island.w}" height="${island.h}" rx="${island.rx}" ry="${island.rx}" /></clipPath>`;
+        }
+      }
+
+      defs.innerHTML = `
+        ${clipsMarkup}
+        <pattern id="sp-hatch-hold-dev" width="22" height="22" patternTransform="rotate(-45)" patternUnits="userSpaceOnUse">
+          <rect width="22" height="22" fill="rgba(15, 23, 42, 0.16)" />
+          <line x1="0" y1="0" x2="0" y2="22" stroke="rgba(15, 23, 42, 0.68)" stroke-width="6" />
+        </pattern>
+        <filter id="sp-dot-shadow" x="-40%" y="-40%" width="180%" height="180%">
+          <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#090E1A" flood-opacity="0.45" />
+        </filter>
+      `;
+    }
+
+    function renderSiteplan() {
+      initSiteplanSvgDefs();
+      const layer = document.getElementById('siteplan-plots-layer');
+      if (!layer) return;
+
+      const unitMap = new Map(unitsData.map(u => [u.kode.toUpperCase(), u]));
+      const blokFilter = document.getElementById('siteplan-blok-filter')?.value || '';
+
+      let countAvailable = 0;
+      let countSold = 0;
+      let countHold = 0;
+
+      for (const u of unitsData) {
+        if (u.status === 'available') countAvailable++;
+        else if (u.status === 'sold') countSold++;
+        else if (u.status === 'hold') countHold++;
+      }
+
+      document.getElementById('siteplan-count-available').textContent = unitRevision === null ? '—' : countAvailable;
+      document.getElementById('siteplan-count-sold').textContent = unitRevision === null ? '—' : countSold;
+      document.getElementById('siteplan-count-hold').textContent = unitRevision === null ? '—' : countHold;
+
+      if (unitRevision === null) {
+        layer.innerHTML = '';
+        return;
+      }
+
+      const ns = 'http://www.w3.org/2000/svg';
+      const fragment = document.createDocumentFragment();
+
+      SITEPLAN_PLOTS.forEach(plot => {
+        const unit = unitMap.get(plot.kode.toUpperCase());
+        const status = unit ? unit.status : 'hold_developer';
+        const isDimmed = Boolean(blokFilter && plot.blok !== blokFilter);
+
+        const group = document.createElementNS(ns, 'g');
+        group.setAttribute('class', `siteplan-plot${isDimmed ? ' is-dimmed' : ''}`);
+        group.setAttribute('tabindex', '0');
+        group.setAttribute('role', 'button');
+        group.setAttribute('data-plot-kode', plot.kode);
+        group.setAttribute('aria-label', `Unit ${plot.kode}, ${UNIT_STATUS_META[status]?.label || status}`);
+
+        const clipped = document.createElementNS(ns, 'g');
+        clipped.setAttribute('clip-path', `url(#sp-clip-${plot.clip})`);
+
+        if (status === 'hold_developer') {
+          const hatchRect = document.createElementNS(ns, 'rect');
+          hatchRect.setAttribute('x', plot.x);
+          hatchRect.setAttribute('y', plot.y);
+          hatchRect.setAttribute('width', plot.w);
+          hatchRect.setAttribute('height', plot.h);
+          hatchRect.setAttribute('fill', 'url(#sp-hatch-hold-dev)');
+          hatchRect.setAttribute('pointer-events', 'none');
+          clipped.appendChild(hatchRect);
+        }
+
+        const hitRect = document.createElementNS(ns, 'rect');
+        hitRect.setAttribute('class', 'plot-hitbox');
+        hitRect.setAttribute('x', plot.x);
+        hitRect.setAttribute('y', plot.y);
+        hitRect.setAttribute('width', plot.w);
+        hitRect.setAttribute('height', plot.h);
+        clipped.appendChild(hitRect);
+        group.appendChild(clipped);
+
+        if (status === 'available' || status === 'sold' || status === 'hold') {
+          const dotColor = status === 'available' ? '#16a34a' : status === 'sold' ? '#dc2626' : '#2563eb';
+          const dot = document.createElementNS(ns, 'circle');
+          dot.setAttribute('class', 'plot-dot');
+          dot.setAttribute('cx', plot.cx);
+          dot.setAttribute('cy', plot.cy);
+          dot.setAttribute('r', '23');
+          dot.setAttribute('fill', dotColor);
+          dot.setAttribute('stroke', '#ffffff');
+          dot.setAttribute('stroke-width', '6');
+          dot.setAttribute('filter', 'url(#sp-dot-shadow)');
+          dot.setAttribute('pointer-events', 'none');
+          group.appendChild(dot);
+        }
+
+        group.addEventListener('click', () => openSiteplanModal(plot.kode));
+        group.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openSiteplanModal(plot.kode);
+          }
+        });
+
+        fragment.appendChild(group);
+      });
+
+      layer.replaceChildren(fragment);
+    }
+
+    function handleSiteplanBlokFilter() {
+      renderSiteplan();
+    }
+
+    function updateSiteplanStageZoom() {
+      const stage = document.getElementById('siteplan-stage');
+      const label = document.getElementById('siteplan-zoom-label');
+      label.textContent = `${Math.round(siteplanZoom * 100)}%`;
+      if (siteplanZoom === 1) {
+        stage.style.width = 'min(100%, 760px)';
+      } else {
+        stage.style.width = `${Math.round(760 * siteplanZoom)}px`;
+      }
+    }
+
+    function adjustSiteplanZoom(delta) {
+      siteplanZoom = Math.min(2.4, Math.max(1, Number((siteplanZoom + delta).toFixed(2))));
+      updateSiteplanStageZoom();
+    }
+
+    function resetSiteplanZoom() {
+      siteplanZoom = 1;
+      updateSiteplanStageZoom();
+    }
+
+    function openSiteplanModal(kode) {
+      const plot = SITEPLAN_PLOTS.find(p => p.kode.toUpperCase() === kode.toUpperCase());
+      const unit = unitsData.find(u => u.kode.toUpperCase() === kode.toUpperCase());
+      if (!plot && !unit) return;
+
+      siteplanModalKode = unit ? unit.kode : plot.kode;
+      const status = unit ? unit.status : 'hold_developer';
+      const canSimulate = isSimulatableUnit(unit);
+
+      document.getElementById('sp-modal-kode').textContent = siteplanModalKode;
+      document.getElementById('sp-modal-tipe').textContent = plot ? `Tipe ${plot.tipe}` : `Blok ${unit.blok}`;
+      document.getElementById('sp-modal-sub').textContent = `Blok ${unit?.blok || plot.blok} • Nomor ${unit?.no || plot.no} — Cluster Monard`;
+      document.getElementById('sp-modal-status-badge').outerHTML = `<span id="sp-modal-status-badge">${renderStatusPill(status, true)}</span>`;
+      document.getElementById('sp-modal-lb').textContent = unit ? `${unit.lb} m²` : '—';
+      document.getElementById('sp-modal-lt').textContent = unit ? `${unit.lt} m²` : '—';
+      document.getElementById('sp-modal-price').textContent = unit && unit.price > 0 ? formatRupiah(unit.price) : 'Belum dirilis';
+
+      document.getElementById('sp-modal-notice').classList.toggle('hidden', canSimulate);
+      document.getElementById('sp-modal-simulate').disabled = !canSimulate;
+
+      const editShortcut = document.getElementById('sp-modal-admin-edit');
+      editShortcut.classList.toggle('hidden', !(canEditUnits && unit));
+      editShortcut.onclick = () => {
+        closeSiteplanModal();
+        switchView('admin');
+        openUnitModal(unit.kode);
+      };
+
+      document.getElementById('siteplan-modal').classList.remove('hidden');
+    }
+
+    function closeSiteplanModal() {
+      document.getElementById('siteplan-modal').classList.add('hidden');
+      siteplanModalKode = null;
+    }
+
+    function handleSiteplanBackdropClick(event) {
+      if (event.target.id === 'siteplan-modal') closeSiteplanModal();
+    }
+
+    function simulateFromSiteplanModal() {
+      if (!siteplanModalKode) return;
+      const unit = unitsData.find(u => u.kode.toUpperCase() === siteplanModalKode.toUpperCase());
+      if (!isSimulatableUnit(unit)) return;
+      const targetKode = unit.kode;
+      closeSiteplanModal();
+      document.getElementById('filter-blok').value = '';
+      document.getElementById('search-unit').value = '';
+      selectedKode = targetKode;
+      switchView('simulasi');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Navigasi Tab
+     */
+    function switchView(viewName) {
+      if (!canEditUnits && (viewName === 'admin' || viewName === 'promo')) viewName = 'login';
+      const changed = activeView !== viewName;
+      closeActionMenu();
+      activeView = viewName;
+      document.getElementById('view-login').classList.toggle('hidden', viewName !== 'login');
+      const views = ['siteplan', 'simulasi', 'compare', 'admin', 'promo'];
+      views.forEach(v => {
+        const viewEl = document.getElementById('view-' + v);
+        const tabEl = document.getElementById('tab-' + v);
+        if (v === viewName) {
+          viewEl.classList.remove('hidden');
+          tabEl.className = v === 'admin'
+            ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-royal-600 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap cursor-pointer'
+            : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-royal-600 text-white shadow-sm whitespace-nowrap cursor-pointer';
+        } else {
+          viewEl.classList.add('hidden');
+          tabEl.className = v === 'admin'
+            ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white flex items-center gap-1.5 whitespace-nowrap cursor-pointer'
+            : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white whitespace-nowrap cursor-pointer';
+        }
+      });
+
+      syncSimulasiAvailabilityView();
+
+      if (viewName === 'siteplan') {
+        renderSiteplan();
+      } else if (viewName === 'simulasi' && unitRevision !== null) {
+        populateBlokFilter();
+        populateUnitDropdown();
+        recalculateAll();
+      } else if (viewName === 'compare') {
+        renderComparisonMatrix();
+      } else if (viewName === 'admin') {
+        renderAdminTable();
+      }
+      if (changed && window.scrollY > 80) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    }
+
+    /**
+     * Filter Blok & Dropdown Kode Blok (Hanya Available & Hold)
+     */
+    function populateBlokFilter() {
+      const blokSelect = document.getElementById('filter-blok');
+      const currentBlok = blokSelect.value;
+      const simulatable = getSimulatableUnits();
+      const uniqueBloks = [...new Set(simulatable.map(u => u.blok))];
+
+      const allOption = document.createElement('option');
+      allOption.value = '';
+      allOption.textContent = uniqueBloks.length ? `Semua Blok (${uniqueBloks.join(', ')})` : 'Semua Blok';
+      blokSelect.replaceChildren(allOption);
+      uniqueBloks.forEach(blok => {
+        const opt = document.createElement('option');
+        opt.value = blok;
+        opt.textContent = 'Blok ' + blok;
+        blokSelect.appendChild(opt);
+      });
+
+      if (uniqueBloks.includes(currentBlok)) {
+        blokSelect.value = currentBlok;
+      } else {
+        blokSelect.value = '';
+      }
+    }
+
+    function populateUnitDropdown() {
+      const blokFilter = document.getElementById('filter-blok').value;
+      const searchQuery = document.getElementById('search-unit').value.trim().toLowerCase();
+      const simulatable = getSimulatableUnits();
+
+      const filtered = simulatable.filter(u => {
+        const matchBlok = !blokFilter || u.blok === blokFilter;
+        const matchSearch = !searchQuery ||
+          u.kode.toLowerCase().includes(searchQuery) ||
+          u.blok.toLowerCase().includes(searchQuery);
+        return matchBlok && matchSearch;
+      });
+
+      document.getElementById('filtered-count').textContent = filtered.length;
+      document.getElementById('unit-count-badge').textContent = unitsData.length || '—';
+
+      const selectEl = document.getElementById('select-unit');
+      selectEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = '-- Tidak ada unit Available / Hold cocok --';
+        selectEl.appendChild(opt);
+        return;
+      }
+
+      filtered.forEach(u => {
+        const opt = document.createElement('option');
+        opt.value = u.kode;
+        const stLabel = UNIT_STATUS_META[u.status]?.label || u.status;
+        opt.textContent = `${u.kode} [${stLabel}]  •  LB ${u.lb} / LT ${u.lt} m²  •  ${formatRupiah(u.price)}`;
+        selectEl.appendChild(opt);
+      });
+
+      if (filtered.some(u => u.kode === selectedKode)) {
+        selectEl.value = selectedKode;
+      } else {
+        selectedKode = filtered[0].kode;
+        selectEl.value = selectedKode;
+      }
+    }
+
+    function handleBlokChange() {
+      populateUnitDropdown();
+      recalculateAll();
+    }
+
+    function handleSearchInput() {
+      populateUnitDropdown();
+      recalculateAll();
+    }
+
+    function handleUnitSelect() {
+      const val = document.getElementById('select-unit').value;
+      if (val) {
+        selectedKode = val;
+        recalculateAll();
+      }
+    }
+
+    function selectPaymentMethod(methodId) {
+      selectedMethod = methodId;
+      recalculateAll();
+    }
+
+    function setBungaPreset(rate) {
+      document.getElementById('input-bunga').value = rate.toFixed(1);
+      recalculateAll();
+    }
+
+    /**
+     * Render Tombol Pilihan Cara Bayar
+     */
+    function renderPaymentMethodButtons() {
+      const container = document.getElementById('payment-methods-grid');
+      container.innerHTML = '';
+
+      PAYMENT_METHODS.forEach(m => {
+        const discRate = getPaymentDiscountRate(m.id);
+        const isSelected = selectedMethod === m.id;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectPaymentMethod(m.id);
+        btn.className = isSelected
+          ? 'text-left p-3 rounded-xl border-2 border-royal-600 bg-royal-50/70 shadow-xs transition cursor-pointer'
+          : 'text-left p-3 rounded-xl border border-slate-200 hover:border-royal-300 bg-white hover:bg-slate-50 transition cursor-pointer';
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-bold ${isSelected ? 'text-royal-900' : 'text-slate-800'}">${m.label}</span>
+            <span class="text-[11px] font-extrabold px-1.5 py-0.5 rounded-md ${discRate > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">
+              Disc ${formatPercent(discRate)}
+            </span>
+          </div>
+          <div class="text-[11px] ${isSelected ? 'text-royal-700 font-medium' : 'text-slate-400'} mt-1">${m.tag}</div>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    /**
+     * Hitung Jadwal Pembayaran Exact sesuai Sheet3 Monard (UTJ = Rp 50.000.000)
+     */
+    function buildPaymentSchedule(hargaNet, method) {
+      const utj = UTJ_NOMINAL;
+
+      if (method === 'Cash Keras') {
+        const tahap1 = (hargaNet * 0.20) - utj;
+        const pelunasan = hargaNet - utj - tahap1; // 80% Harga Stlh Disc
+        return [
+          { desc: 'UTJ (Uang Tanda Jadi)', due: 'Hari ke 1', amount: utj },
+          { desc: 'Pembayaran 1 - UTJ (20% - UTJ)', due: 'Hari ke 14', amount: tahap1 },
+          { desc: 'Pelunasan (80%)', due: 'Hari ke 30', amount: pelunasan }
+        ];
+      }
+
+      if (method === 'KPR DP 10%') {
+        const dp10 = (hargaNet * 0.10) - utj;
+        const plafon90 = hargaNet * 0.90;
+        return [
+          { desc: 'UTJ (Uang Tanda Jadi)', due: 'Hari ke 1', amount: utj },
+          { desc: 'DP 10% (- UTJ)', due: 'Hari ke 14', amount: dp10 },
+          { desc: 'KPR 90% (Akad Kredit)', due: 'Hari ke 30', amount: plafon90, isPlafon: true }
+        ];
+      }
+
+      if (method === 'KPR DP Subsidi') {
+        const dp10 = (hargaNet * 0.10) - utj;
+        const plafon90 = hargaNet * 0.90;
+        return [
+          { desc: 'UTJ (Uang Tanda Jadi)', due: 'Hari ke 1', amount: utj },
+          { desc: 'DP 10% (Subsidi - UTJ)', due: 'Hari ke 14', amount: dp10 },
+          { desc: 'KPR 90% (Akad Kredit)', due: 'Hari ke 30', amount: plafon90, isPlafon: true }
+        ];
+      }
+
+      if (method === 'Cash Bertahap 12x') {
+        const installments = 12;
+        const perBulan = hargaNet / installments;
+        const angs1MinusUtj = (perBulan / 2) - utj;
+        const angs2 = perBulan / 2;
+        const sisaKali = installments - 1;
+        const endNum = installments + 1;
+        return [
+          { desc: 'UTJ (Uang Tanda Jadi)', due: 'Hari ke 1', amount: utj },
+          { desc: 'Angsuran 1 - UTJ', due: 'Hari ke 14', amount: angs1MinusUtj },
+          { desc: 'Angsuran 2 (sisa bulan ke-1)', due: 'Hari ke 30', amount: angs2 },
+          {
+            desc: `Angsuran 3 - ${endNum} (${sisaKali}x bulanan)`,
+            due: 'Hari ke 61 dst',
+            amount: perBulan,
+            subNote: `${formatRupiah(perBulan)} / bulan × ${sisaKali}`,
+            totalRowAmount: perBulan * sisaKali
+          }
+        ];
+      }
+
+      return [];
+    }
+
+    function updateOfferHeader() {
+      const buyer = document.getElementById('input-buyer').value.trim();
+      const sales = document.getElementById('input-sales').value.trim();
+      const bar = document.getElementById('offer-meta-bar');
+      const buyerEl = document.getElementById('offer-buyer-text');
+      const salesEl = document.getElementById('offer-sales-text');
+
+      if (!buyer && !sales) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      buyerEl.innerHTML = buyer ? `Kepada Yth: <strong class="text-white">${escapeHtml(buyer)}</strong>` : '';
+      salesEl.innerHTML = sales ? `Disiapkan oleh: <strong class="text-gold-200">${escapeHtml(sales)}</strong>` : '';
+    }
+
+    /**
+     * Perhitungan Utama & Update Seluruh UI
+     */
+    function recalculateAll() {
+      const simulatable = getSimulatableUnits();
+      const unit = simulatable.find(u => u.kode === selectedKode) || simulatable[0];
+      if (!unit) {
+        lastCalculation = null;
+        syncSimulasiAvailabilityView();
+        return;
+      }
+      selectedKode = unit.kode;
+
+      // Update spesifikasi kartu kiri
+      document.getElementById('spec-lb').textContent = `${unit.lb} m²`;
+      document.getElementById('spec-lt').textContent = `${unit.lt} m²`;
+      document.getElementById('spec-price-short').textContent = formatShortMiliar(unit.price);
+      document.getElementById('spec-status-badge').innerHTML = renderStatusPill(unit.status);
+
+      // Render tombol cara bayar
+      renderPaymentMethodButtons();
+
+      const isGiftConversion = document.getElementById('select-hadiah').value === 'conversion';
+      const giftName = activePromo.giftName;
+
+      const hargaPL = Number(unit.price) || 0;
+      const discUtamaRate = getPaymentDiscountRate(selectedMethod);
+      const addDiscRate = isGiftConversion ? activePromo.conversionBps / 10000 : 0;
+
+      const discUtamaNominal = hargaPL * discUtamaRate;
+      const addDiscNominal = hargaPL * addDiscRate;
+
+      const totalDiscRate = discUtamaRate + addDiscRate;
+      const totalDiscNominal = discUtamaNominal + addDiscNominal;
+      const hargaStlhDisc = hargaPL - totalDiscNominal;
+      const { ppnDtp, hargaNet } = applyPpnDtp(hargaStlhDisc);
+      const hasPpnDtp = ppnDtp > 0;
+
+      // Update Promo Info Box di Panel Kiri
+      const promoInfoText = document.getElementById('promo-info-text');
+      if (isGiftConversion) {
+        promoInfoText.innerHTML = `Hadiah dikonversi menjadi tambahan diskon <strong>${formatPercent(addDiscRate)}</strong>.`;
+      } else {
+        promoInfoText.innerHTML = `Pembeli mendapatkan hadiah langsung <strong>${escapeHtml(giftName)}</strong> (tanpa diskon konversi).`;
+      }
+
+      // Update Header Quotation
+      document.getElementById('out-kode').textContent = unit.kode;
+      document.getElementById('out-specs-line').textContent = `Blok ${unit.blok} No. ${unit.no} | Luas Bangunan ${unit.lb} m² / Luas Tanah ${unit.lt} m²`;
+      document.getElementById('out-cara-bayar').textContent = selectedMethod;
+
+      const giftSummary = isGiftConversion ? `Konversi hadiah (+${formatPercent(addDiscRate)})` : `Hadiah langsung: ${giftName}`;
+      document.getElementById('badge-hadiah-out').textContent = giftSummary;
+
+      // Update Ringkasan Harga & Diskon
+      document.getElementById('out-total-saving-badge').textContent = `Total Hemat ${formatPercent(totalDiscRate)} (${formatRupiah(totalDiscNominal)})`;
+      document.getElementById('out-harga-pl').textContent = formatRupiah(hargaPL);
+
+      document.getElementById('out-disc-utama-pct').textContent = formatPercent(discUtamaRate);
+      document.getElementById('out-disc-utama-nominal').textContent = '- ' + formatRupiah(discUtamaNominal);
+
+      const rowAddDisc = document.getElementById('row-add-disc');
+      const rowDirectGift = document.getElementById('row-direct-gift');
+      if (isGiftConversion) {
+        rowAddDisc.classList.remove('hidden');
+        rowDirectGift.classList.add('hidden');
+        document.getElementById('out-add-disc-pct').textContent = formatPercent(addDiscRate);
+        document.getElementById('out-add-disc-nominal').textContent = '- ' + formatRupiah(addDiscNominal);
+      } else {
+        rowAddDisc.classList.add('hidden');
+        rowDirectGift.classList.remove('hidden');
+        document.getElementById('out-gift-name').textContent = giftName;
+      }
+
+      document.getElementById('row-harga-stlh-disc').classList.toggle('hidden', !hasPpnDtp);
+      document.getElementById('row-ppn-dtp').classList.toggle('hidden', !hasPpnDtp);
+      document.getElementById('out-harga-stlh-disc').textContent = formatRupiah(hargaStlhDisc);
+      document.getElementById('out-ppn-dtp-nominal').textContent = '- ' + formatRupiah(ppnDtp);
+      document.getElementById('out-harga-net-label').textContent = hasPpnDtp ? 'Harga Nett (Stlh PPN DTP)' : 'Harga Stlh Disc (Nett)';
+      document.getElementById('out-harga-net').textContent = formatRupiah(hargaNet);
+
+      // Build & Render Tahapan Pembayaran
+      const schedule = buildPaymentSchedule(hargaNet, selectedMethod);
+      const tbody = document.getElementById('schedule-tbody');
+      tbody.innerHTML = '';
+
+      schedule.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.className = row.isPlafon ? 'bg-royal-50/40' : 'hover:bg-slate-50/70';
+
+        const amountDisplay = row.subNote
+          ? `<div class="font-bold text-navy-900">${formatRupiah(row.amount)} <span class="text-xs font-normal text-slate-500">/ bln</span></div>
+             <div class="text-[11px] text-slate-400">Total: ${formatRupiah(row.totalRowAmount)}</div>`
+          : `<span class="font-bold ${row.isPlafon ? 'text-royal-800' : 'text-navy-900'}">${formatRupiah(row.amount)}</span>`;
+
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-medium text-slate-800">
+            ${row.desc}
+            ${row.isPlafon ? '<span class="ml-1.5 inline-block text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-royal-100 text-royal-800">Plafon KPR 90%</span>' : ''}
+          </td>
+          <td class="py-3 px-4 text-slate-500 whitespace-nowrap">${row.due}</td>
+          <td class="py-3 px-4 text-right whitespace-nowrap">${amountDisplay}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('out-schedule-total').textContent = formatRupiah(hargaNet);
+      document.getElementById('out-schedule-total-label').textContent = hasPpnDtp
+        ? 'Total Pembayaran (Sesuai Harga Nett Stlh PPN DTP)'
+        : 'Total Pembayaran (Sesuai Harga Stlh Disc)';
+
+      // Simulasi KPR (Anuitas PMT)
+      const isKprMethod = selectedMethod === 'KPR DP 10%' || selectedMethod === 'KPR DP Subsidi';
+      const plafonKpr = hargaNet * 0.90;
+
+      let annualBunga = parseFloat(document.getElementById('input-bunga').value);
+      if (isNaN(annualBunga) || annualBunga < 0) annualBunga = 3.0;
+
+      document.getElementById('out-plafon-kpr').textContent = formatRupiah(plafonKpr);
+      document.getElementById('print-bunga-val').textContent = annualBunga.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + '% / tahun';
+
+      const kprBadge = document.getElementById('kpr-mode-badge');
+      const nonKprNotice = document.getElementById('non-kpr-notice');
+      // Simulasi KPR hanya ditampilkan (di layar maupun cetak / PDF) bila cara bayar aktif adalah skema KPR
+      document.getElementById('kpr-simulation-card').classList.toggle('hidden', !isKprMethod);
+      const hargaNetNote = document.getElementById('out-harga-net-note');
+      if (hargaNetNote) {
+        hargaNetNote.textContent = isKprMethod
+          ? 'Dasar perhitungan DP & plafon KPR'
+          : selectedMethod === 'Cash Keras'
+            ? 'Dasar perhitungan DP & pelunasan'
+            : 'Dasar perhitungan angsuran bertahap';
+      }
+      if (isKprMethod) {
+        kprBadge.textContent = 'Skema KPR Aktif';
+        kprBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+        nonKprNotice.classList.add('hidden');
+      } else {
+        kprBadge.textContent = 'Referensi KPR';
+        kprBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200';
+        nonKprNotice.classList.remove('hidden');
+        document.getElementById('notice-method-name').textContent = selectedMethod;
+      }
+
+      const tenorGrid = document.getElementById('kpr-tenor-grid');
+      tenorGrid.innerHTML = '';
+
+      const kprResults = [];
+      KPR_TENORS.forEach(years => {
+        const monthlyInstallment = calculatePMT(annualBunga, years, plafonKpr);
+        const totalPayment = monthlyInstallment * years * 12;
+        const totalInterest = Math.max(0, totalPayment - plafonKpr);
+        kprResults.push({ years, monthlyInstallment, totalInterest });
+
+        const isPopular = years === 15 || years === 20;
+        const card = document.createElement('div');
+        card.className = isPopular
+          ? 'rounded-xl border border-royal-200 bg-gradient-to-br from-royal-50/60 to-white p-4 flex flex-col justify-between'
+          : 'rounded-xl border border-slate-200 bg-slate-50/50 p-4 flex flex-col justify-between';
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider ${isPopular ? 'text-royal-800' : 'text-slate-600'}">
+              Tenor ${years} Tahun <span class="font-normal text-slate-400">(${years * 12} bln)</span>
+            </span>
+            ${years === 20 ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gold-600 text-white">Populer</span>' : ''}
+          </div>
+          <div class="mt-2">
+            <div class="text-lg sm:text-xl font-extrabold text-navy-900">
+              ${formatRupiah(monthlyInstallment)} <span class="text-xs font-medium text-slate-500">/ bulan</span>
+            </div>
+            <div class="text-[11px] text-slate-400 mt-1">
+              Estimasi total bunga: ${formatRupiah(totalInterest)}
+            </div>
+          </div>
+        `;
+        tenorGrid.appendChild(card);
+      });
+
+      // Simpan state perhitungan untuk fitur WA & Comparison Matrix
+      lastCalculation = {
+        unit,
+        isGiftConversion,
+        giftSummary,
+        method: selectedMethod,
+        hargaPL,
+        discUtamaRate,
+        discUtamaNominal,
+        addDiscRate,
+        addDiscNominal,
+        totalDiscRate,
+        totalDiscNominal,
+        hargaStlhDisc,
+        ppnDtp,
+        hargaNet,
+        schedule,
+        isKprMethod,
+        plafonKpr,
+        annualBunga,
+        kprResults
+      };
+    }
+
+    /**
+     * Render Tab 2: Perbandingan Semua Cara Bayar untuk Unit & Promo Aktif
+     */
+    function renderComparisonMatrix() {
+      if (!lastCalculation) recalculateAll();
+      if (!lastCalculation) return;
+      const { unit, giftSummary, addDiscRate, annualBunga } = lastCalculation;
+      const hargaPL = Number(unit.price) || 0;
+
+      document.getElementById('cmp-unit-kode').textContent = unit.kode;
+      document.getElementById('cmp-unit-price').textContent = formatRupiah(hargaPL);
+      document.getElementById('cmp-promo-subtitle').textContent =
+        `${giftSummary} • Bunga KPR: ${annualBunga}%/thn`;
+
+      const tbody = document.getElementById('compare-tbody');
+      tbody.innerHTML = '';
+
+      PAYMENT_METHODS.forEach(m => {
+        const discUtama = getPaymentDiscountRate(m.id);
+        const totalDisc = discUtama + addDiscRate;
+        const { ppnDtp, hargaNet } = applyPpnDtp(hargaPL * (1 - totalDisc));
+        const isCurrent = selectedMethod === m.id;
+
+        let tahapAwalText = '';
+        let pelunasanText = '';
+
+        if (m.id === 'Cash Keras') {
+          const t1 = (hargaNet * 0.20) - UTJ_NOMINAL;
+          const pel = hargaNet * 0.80;
+          tahapAwalText = `DP 20% (-UTJ): ${formatRupiah(t1)}`;
+          pelunasanText = `Pelunasan (Hari ke-30): ${formatRupiah(pel)}`;
+        } else if (m.id === 'KPR DP 10%' || m.id === 'KPR DP Subsidi') {
+          const dp10 = (hargaNet * 0.10) - UTJ_NOMINAL;
+          const plafon = hargaNet * 0.90;
+          const pmt20 = calculatePMT(annualBunga, 20, plafon);
+          tahapAwalText = `DP 10% (-UTJ): ${formatRupiah(dp10)}`;
+          pelunasanText = `Plafon 90%: ${formatRupiah(plafon)} (Est. 20th: ${formatRupiah(pmt20)}/bln)`;
+        } else {
+          const n = parseInt(m.id.match(/\d+/)[0], 10);
+          const perBln = hargaNet / n;
+          const a1 = (perBln / 2) - UTJ_NOMINAL;
+          tahapAwalText = `Angs 1 (-UTJ): ${formatRupiah(a1)}`;
+          pelunasanText = `Angs 3-${n + 1}: ${formatRupiah(perBln)} / bln`;
+        }
+
+        const tr = document.createElement('tr');
+        tr.className = isCurrent ? 'bg-royal-50/70 font-medium' : 'hover:bg-slate-50';
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 font-bold text-navy-900 whitespace-nowrap">
+            ${m.label}
+            ${isCurrent ? '<span class="ml-1.5 text-[10px] px-2 py-0.5 rounded-full bg-royal-600 text-white">Aktif</span>' : ''}
+          </td>
+          <td class="py-3.5 px-3 text-right text-slate-600">${formatPercent(discUtama)}</td>
+          <td class="py-3.5 px-3 text-right font-bold text-emerald-700">${formatPercent(totalDisc)}</td>
+          <td class="py-3.5 px-4 text-right font-extrabold text-royal-800 whitespace-nowrap">
+            ${formatRupiah(hargaNet)}
+            ${ppnDtp > 0 ? `<div class="text-[10px] font-semibold text-emerald-700">Stlh PPN DTP - ${formatRupiah(ppnDtp)}</div>` : ''}
+          </td>
+          <td class="py-3.5 px-4 text-right text-slate-700 whitespace-nowrap">${tahapAwalText}</td>
+          <td class="py-3.5 px-4 text-right text-slate-700 whitespace-nowrap">${pelunasanText}</td>
+          <td class="py-3.5 px-4 text-center">
+            <button onclick="applyMethodFromCompare('${m.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${isCurrent ? 'bg-navy-900 text-white' : 'bg-royal-50 text-royal-700 hover:bg-royal-600 hover:text-white'} transition cursor-pointer">
+              Pilih Skema
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function applyMethodFromCompare(methodId) {
+      selectedMethod = methodId;
+      switchView('simulasi');
+      showToast(`Cara bayar diubah ke ${methodId}`);
+    }
+
+    /**
+     * Salin Ringkasan Penawaran ke Clipboard (WhatsApp format)
+     */
+    function copyWhatsAppSummary() {
+      if (!lastCalculation || !promoVerified) return;
+      const c = lastCalculation;
+      const buyer = document.getElementById('input-buyer').value.trim();
+      const sales = document.getElementById('input-sales').value.trim();
+
+      let lines = [];
+      lines.push(`*SIMULASI PEMBAYARAN PROPERTI*`);
+      lines.push(`*CLUSTER MONARD — THE ARMONT RESIDENCES*`);
+      lines.push(`_(Periode ${promoPeriodLabel(activePromo.period)})_`);
+      if (buyer) lines.push(`Kepada Yth: *${buyer}*`);
+      lines.push(``);
+      lines.push(`*Spesifikasi Unit:*`);
+      lines.push(`• Kode Blok: *${c.unit.kode}* (Blok ${c.unit.blok} No. ${c.unit.no})`);
+      lines.push(`• Luas Bangunan / Tanah: ${c.unit.lb} m² / ${c.unit.lt} m²`);
+      lines.push(`• Cara Bayar: *${c.method}*`);
+      lines.push(``);
+      lines.push(`*Promo Hadiah:*`);
+      lines.push(`• ${c.giftSummary}`);
+      lines.push(``);
+      lines.push(`*Rincian Harga & Diskon:*`);
+      lines.push(`• Harga Price List (incl. PPn): ${formatRupiah(c.hargaPL)}`);
+      lines.push(`• Diskon Utama (${formatPercent(c.discUtamaRate)}): - ${formatRupiah(c.discUtamaNominal)}`);
+      if (c.isGiftConversion) {
+        lines.push(`• Add Disc Hadiah (${formatPercent(c.addDiscRate)}): - ${formatRupiah(c.addDiscNominal)}`);
+      }
+      if (c.ppnDtp > 0) {
+        lines.push(`• Harga Stlh Disc: ${formatRupiah(c.hargaStlhDisc)}`);
+        lines.push(`• PPN DTP: - ${formatRupiah(c.ppnDtp)}`);
+        lines.push(`• *Harga Nett (Stlh PPN DTP): ${formatRupiah(c.hargaNet)}*`);
+      } else {
+        lines.push(`• *Harga Stlh Disc (Nett): ${formatRupiah(c.hargaNet)}*`);
+      }
+      lines.push(``);
+      lines.push(`*Tahapan Pembayaran:*`);
+      c.schedule.forEach(item => {
+        if (item.subNote) {
+          lines.push(`• ${item.desc} (${item.due}): *${formatRupiah(item.amount)}/bln*`);
+        } else {
+          lines.push(`• ${item.desc} (${item.due}): ${formatRupiah(item.amount)}`);
+        }
+      });
+
+      if (c.isKprMethod) {
+        lines.push(``);
+        lines.push(`*Simulasi Angsuran KPR (Bunga ${c.annualBunga}%/thn):*`);
+        lines.push(`Plafon KPR (90%): ${formatRupiah(c.plafonKpr)}`);
+        c.kprResults.forEach(k => {
+          lines.push(`• Tenor ${k.years} Tahun: *${formatRupiah(k.monthlyInstallment)} / bulan*`);
+        });
+      }
+
+      if (sales) {
+        lines.push(``);
+        lines.push(`Informasi & pemesanan unit hubungi: *${sales}*`);
+      }
+
+      const textToCopy = lines.join('\n');
+      const textArea = document.createElement('textarea');
+      textArea.value = textToCopy;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Ringkasan penawaran Monard siap ditempel di WhatsApp!');
+      } catch (err) {
+        showToast('Gagal menyalin teks.');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    /* =========================================================================
+       MODE ADMIN FUNCTIONS (CRUD, IMPORT JSON, EXPORT, RESET)
+       ========================================================================= */
+
+    function updateUnitAdminAccess(allowed) {
+      if (canEditUnits === allowed) return;
+      canEditUnits = allowed;
+      document.getElementById('admin-tabs').classList.toggle('hidden', !allowed);
+      if (!allowed) {
+        closeActionMenu();
+        closeUnitModal();
+        cancelResetDefault();
+        document.getElementById('import-panel').classList.add('hidden');
+        document.getElementById('admin-tbody').innerHTML = '';
+        if (activeView === 'admin' || activeView === 'promo') switchView('login');
+      } else if (activeView === 'login') {
+        switchView('promo');
+      }
+      syncUnitControls();
+    }
+
+    function renderAdminTable() {
+      closeActionMenu();
+      const query = document.getElementById('admin-search').value.trim().toLowerCase();
+      const statusFilter = document.getElementById('admin-status-filter').value;
+      const filtered = unitsData.filter(u => {
+        const matchQuery = !query ||
+          u.kode.toLowerCase().includes(query) ||
+          u.blok.toLowerCase().includes(query);
+        const matchStatus = !statusFilter || u.status === statusFilter;
+        return matchQuery && matchStatus;
+      });
+
+      document.getElementById('admin-table-count').textContent = unitRevision === null ? '—' : filtered.length;
+      const tbody = document.getElementById('admin-tbody');
+      tbody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const message = unitRevision === null ? 'Daftar bersama belum tersedia.' : 'Tidak ada unit yang cocok.';
+        tbody.innerHTML = `<tr><td colspan="6" class="py-4 px-3 text-slate-500">${message}</td></tr>`;
+      }
+
+      filtered.forEach(u => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+        const priceDisplay = u.price > 0
+          ? `<span class="font-semibold text-navy-900 tabular-nums">${formatRupiah(u.price)}</span>`
+          : `<span class="italic text-slate-400">Belum dirilis</span>`;
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 font-bold text-navy-900">${escapeHtml(u.kode)}</td>
+          <td class="py-2.5 px-3 text-slate-600">Blok ${escapeHtml(u.blok)} No. ${u.no}</td>
+          <td class="py-2.5 px-3 text-slate-600 tabular-nums">${u.lb} / ${u.lt} m²</td>
+          <td class="py-2.5 px-3 text-right whitespace-nowrap">${priceDisplay}</td>
+          <td class="py-2.5 px-3 whitespace-nowrap">${renderStatusPill(u.status)}</td>
+          <td class="py-2 px-3 text-center whitespace-nowrap">
+            <button
+              type="button"
+              data-unit-write
+              data-row-menu
+              aria-label="Menu aksi unit ${escapeHtml(u.kode)}"
+              class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-600 hover:text-navy-900 hover:bg-slate-200/70 transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 6a1.75 1.75 0 110-3.5A1.75 1.75 0 0110 6zm0 5.75a1.75 1.75 0 110-3.5 1.75 1.75 0 010 3.5zm0 5.75a1.75 1.75 0 110-3.5 1.75 1.75 0 010 3.5z" />
+              </svg>
+            </button>
+          </td>
+        `;
+        tr.querySelector('[data-row-menu]').addEventListener('click', event => {
+          event.stopPropagation();
+          toggleActionMenu(event.currentTarget, u.kode);
+        });
+        tbody.appendChild(tr);
+      });
+      syncUnitControls();
+    }
+
+    /**
+     * Three-Dot Menu (Edit & Set To > Available, Hold, Sold)
+     */
+    function toggleActionMenu(anchorBtn, kode) {
+      if (!canWriteUnits()) return;
+      const menu = document.getElementById('unit-action-menu');
+      if (!menu.classList.contains('hidden') && activeActionKode === kode) {
+        closeActionMenu();
+        return;
+      }
+
+      const unit = unitsData.find(u => u.kode === kode);
+      if (!unit) return;
+      activeActionKode = kode;
+      activeActionAnchor = anchorBtn;
+
+      const setToTrigger = document.getElementById('action-menu-setto-trigger');
+      const setToHint = document.getElementById('action-menu-setto-hint');
+      const setToList = document.getElementById('action-menu-setto-list');
+
+      // Unit dengan status Hold Developer wajib diubah melalui Edit
+      const isHoldDev = unit.status === 'hold_developer';
+      setToTrigger.disabled = isHoldDev;
+      setToTrigger.setAttribute('aria-expanded', 'false');
+      setToList.classList.add('hidden');
+      setToHint.textContent = isHoldDev ? 'Ubah via Edit' : '▾';
+
+      setToList.querySelectorAll('[data-set-status]').forEach(optionBtn => {
+        const targetStatus = optionBtn.getAttribute('data-set-status');
+        const mark = optionBtn.querySelector('[data-status-mark]');
+        const isCurrent = unit.status === targetStatus;
+        const needsPrice = (targetStatus === 'available' || targetStatus === 'hold') && unit.price <= 0;
+        optionBtn.disabled = isHoldDev || isCurrent || needsPrice;
+        mark.textContent = isCurrent ? '✓ Aktif' : needsPrice ? 'Isi harga' : '';
+      });
+
+      menu.classList.remove('hidden');
+      positionActionMenu(anchorBtn, menu);
+    }
+
+    function positionActionMenu(anchorBtn, menu) {
+      const rect = anchorBtn.getBoundingClientRect();
+      const menuWidth = menu.offsetWidth || 208;
+      const menuHeight = menu.offsetHeight || 120;
+      const margin = 8;
+
+      let left = rect.right - menuWidth;
+      if (left < margin) left = margin;
+      if (left + menuWidth > window.innerWidth - margin) {
+        left = window.innerWidth - menuWidth - margin;
+      }
+
+      let top = rect.bottom + 4;
+      if (top + menuHeight > window.innerHeight - margin && rect.top - menuHeight - 4 >= margin) {
+        top = rect.top - menuHeight - 4;
+      }
+
+      menu.style.left = `${Math.round(left)}px`;
+      menu.style.top = `${Math.round(top)}px`;
+    }
+
+    function closeActionMenu() {
+      const menu = document.getElementById('unit-action-menu');
+      if (menu) menu.classList.add('hidden');
+      const setToList = document.getElementById('action-menu-setto-list');
+      if (setToList) setToList.classList.add('hidden');
+      activeActionKode = null;
+      activeActionAnchor = null;
+    }
+
+    async function quickSetUnitStatus(kode, targetStatus) {
+      if (!canWriteUnits()) return;
+      const unit = unitsData.find(u => u.kode === kode);
+      if (!unit || unit.status === 'hold_developer' || unit.status === targetStatus) return;
+      closeActionMenu();
+
+      const nextUnits = unitsData.map(item =>
+        item.kode === kode ? { ...item, status: targetStatus } : item
+      );
+      try {
+        const units = validateUnits(nextUnits);
+        if (await publishUnits({ units }, selectedKode)) {
+          showToast(`Status unit ${kode} diubah ke ${UNIT_STATUS_META[targetStatus]?.label || targetStatus}.`);
+        }
+      } catch (error) {
+        showToast(error.message);
+      }
+    }
+
+    function handleModalStatusChange() {
+      const status = document.getElementById('form-status').value;
+      const priceInput = document.getElementById('form-price');
+      const priceLabel = document.getElementById('form-price-label');
+      const needsPositivePrice = status === 'available' || status === 'hold';
+      priceInput.required = needsPositivePrice;
+      priceInput.min = needsPositivePrice ? '1' : '0';
+      priceInput.placeholder = needsPositivePrice ? '4874354000' : '0 (opsional / belum dirilis)';
+      if (priceLabel) {
+        priceLabel.textContent = needsPositivePrice
+          ? 'Harga Price List incl. PPn (Rp) *'
+          : 'Harga Price List incl. PPn (Rp)';
+      }
+    }
+
+    function openUnitModal(kodeToEdit = null, presetStatus = null) {
+      if (!canWriteUnits()) return;
+      closeActionMenu();
+      cancelHoldDelete(false);
+      const modal = document.getElementById('unit-modal');
+      const title = document.getElementById('modal-title');
+      const deleteWrap = document.getElementById('modal-delete-wrap');
+      showUnitMessage('unit-form-error');
+
+      if (kodeToEdit) {
+        const u = unitsData.find(item => item.kode === kodeToEdit);
+        if (!u) return;
+        title.textContent = `Edit Unit Monard ${u.kode}`;
+        document.getElementById('form-kode').value = u.kode;
+        document.getElementById('form-blok').value = u.blok;
+        document.getElementById('form-no').value = u.no;
+        document.getElementById('form-lb').value = u.lb;
+        document.getElementById('form-lt').value = u.lt;
+        document.getElementById('form-status').value = presetStatus || u.status || 'available';
+        document.getElementById('form-price').value = u.price;
+        document.getElementById('form-subsidi-kpr').value = Number((u.subsidi_kpr * 100).toFixed(2));
+        deleteWrap.classList.remove('hidden');
+      } else {
+        title.textContent = 'Tambah Unit Monard Baru';
+        document.getElementById('unit-form').reset();
+        document.getElementById('form-status').value = presetStatus || 'available';
+        deleteWrap.classList.add('hidden');
+      }
+
+      handleModalStatusChange();
+      document.getElementById('edit-original-kode').value = kodeToEdit || '';
+      modal.classList.remove('hidden');
+    }
+
+    function closeUnitModal() {
+      cancelHoldDelete(false);
+      document.getElementById('unit-modal').classList.add('hidden');
+    }
+
+    async function saveUnitForm(event) {
+      event.preventDefault();
+      if (!canWriteUnits()) return;
+      showUnitMessage('unit-form-error');
+      const origKode = document.getElementById('edit-original-kode').value;
+      const status = document.getElementById('form-status').value;
+      const rawPrice = document.getElementById('form-price').value.trim();
+      const newUnit = {
+        kode: document.getElementById('form-kode').value.trim(),
+        blok: document.getElementById('form-blok').value.trim(),
+        no: document.getElementById('form-no').valueAsNumber,
+        lb: document.getElementById('form-lb').valueAsNumber,
+        lt: document.getElementById('form-lt').valueAsNumber,
+        price: rawPrice === '' && (status === 'hold_developer' || status === 'sold') ? 0 : Number(rawPrice),
+        subsidi_kpr: Number(document.getElementById('form-subsidi-kpr').value) / 100,
+        status
+      };
+
+      const nextUnits = origKode ? unitsData.map(unit => unit.kode === origKode ? newUnit : unit) : [newUnit, ...unitsData];
+      try {
+        const units = validateUnits(nextUnits);
+        if (await publishUnits({ units }, selectedKode === origKode ? newUnit.kode : selectedKode)) {
+          closeUnitModal();
+          showToast(`Unit ${newUnit.kode} tersimpan di daftar publik.`);
+        }
+      } catch (error) {
+        if (!unitListStale) showUnitMessage('unit-form-error', error.message);
+      }
+    }
+
+    /**
+     * Hold-to-Confirm (2 detik) untuk Hapus Unit di Modal Edit
+     */
+    function startHoldDelete(event) {
+      if (!canWriteUnits() || holdDeleteTimer) return;
+      if (event.type === 'pointerdown' && event.button !== 0) return;
+      const origKode = document.getElementById('edit-original-kode').value;
+      if (!origKode) return;
+      if (unitsData.length <= 1) {
+        showUnitMessage('unit-form-error', 'Minimal harus tersisa 1 unit dalam daftar.');
+        return;
+      }
+
+      document.getElementById('modal-delete-hint').classList.add('hidden');
+      const fill = document.getElementById('modal-delete-fill');
+      const label = document.getElementById('modal-delete-label');
+      const startAt = performance.now();
+
+      function tick(now) {
+        if (!holdDeleteTimer) return;
+        const elapsed = Math.min(HOLD_DELETE_MS, now - startAt);
+        const pct = (elapsed / HOLD_DELETE_MS) * 100;
+        const remainingSec = Math.max(0, (HOLD_DELETE_MS - elapsed) / 1000);
+        fill.style.width = `${pct.toFixed(1)}%`;
+        label.textContent = `Menahan… ${remainingSec.toFixed(1).replace('.', ',')} dtk`;
+
+        if (elapsed >= HOLD_DELETE_MS) {
+          holdDeleteTimer = null;
+          executeConfirmedDelete(origKode);
+          return;
+        }
+        holdDeleteTimer.rafId = requestAnimationFrame(tick);
+      }
+
+      holdDeleteTimer = { startAt, rafId: requestAnimationFrame(tick) };
+    }
+
+    function cancelHoldDelete(showHint = true) {
+      if (holdDeleteTimer) {
+        const heldMs = performance.now() - holdDeleteTimer.startAt;
+        cancelAnimationFrame(holdDeleteTimer.rafId);
+        holdDeleteTimer = null;
+        if (showHint && heldMs >= 80 && heldMs < HOLD_DELETE_MS) {
+          document.getElementById('modal-delete-hint').classList.remove('hidden');
+        }
+      }
+      const fill = document.getElementById('modal-delete-fill');
+      const label = document.getElementById('modal-delete-label');
+      if (fill) fill.style.width = '0%';
+      if (label) label.textContent = 'Tahan 2 dtk untuk Hapus';
+      if (!showHint) {
+        const hint = document.getElementById('modal-delete-hint');
+        if (hint) hint.classList.add('hidden');
+      }
+    }
+
+    async function executeConfirmedDelete(kode) {
+      cancelHoldDelete(false);
+      if (!canWriteUnits()) return;
+      try {
+        if (await publishUnits({ units: unitsData.filter(unit => unit.kode !== kode) })) {
+          closeUnitModal();
+          showToast(`Unit ${kode} dihapus dari daftar publik.`);
+        }
+      } catch (error) {
+        if (!unitListStale) showUnitMessage('unit-form-error', error.message);
+      }
+    }
+
+    function toggleImportPanel() {
+      if (!canEditUnits) return;
+      document.getElementById('import-panel').classList.toggle('hidden');
+      showUnitMessage('import-error');
+      showUnitMessage('import-status');
+    }
+
+    function loadLegacyUnits() {
+      if (!canWriteUnits()) return;
+      showUnitMessage('import-error');
+      showUnitMessage('import-status');
+      try {
+        const saved = localStorage.getItem(LEGACY_UNIT_STORAGE_KEY);
+        if (!saved) throw new Error('Tidak ada data lama di browser ini. Tempelkan isi file Export JSON jika Anda punya salinannya.');
+        const units = validateUnits(JSON.parse(saved));
+        const textarea = document.getElementById('import-textarea');
+        if (textarea.value.trim() && !window.confirm('Ganti isi kolom impor dengan data lama di browser ini?')) return;
+        textarea.value = JSON.stringify(units, null, 2);
+        showUnitMessage('import-status', `${units.length} unit dimuat dari browser ini. Periksa daftarnya sebelum menyimpan ke daftar publik.`);
+      } catch (error) {
+        showUnitMessage('import-error', error.message);
+      }
+    }
+
+    async function processImportData() {
+      if (!canWriteUnits()) return;
+      const textarea = document.getElementById('import-textarea');
+      const raw = textarea.value.trim();
+      showUnitMessage('import-error');
+      showUnitMessage('import-status');
+      try {
+        if (!raw) throw new Error('Silakan masukkan daftar unit dalam format JSON.');
+        const units = validateUnits(JSON.parse(raw));
+        if (!window.confirm(`Ganti daftar publik yang berisi ${unitsData.length} unit dengan daftar ini (${units.length} unit)?`)) return;
+        showUnitMessage('import-status', 'Menyimpan daftar unit…');
+        if (await publishUnits({ units })) {
+          textarea.value = '';
+          document.getElementById('import-panel').classList.add('hidden');
+          showToast(`${units.length} unit berhasil dipublikasikan.`);
+        }
+      } catch (error) {
+        showUnitMessage('import-error', error instanceof SyntaxError ? 'Format JSON tidak valid. Periksa isi daftar unit.' : error.message);
+      } finally {
+        showUnitMessage('import-status');
+      }
+    }
+
+    function exportUnitsJSON() {
+      if (unitRevision === null || unitListStale) return;
+      const exported = unitsData.map(({ kode, blok, no, lb, lt, price, subsidi_kpr, status }) => ({
+        kode, blok, no, lb, lt, price, subsidi_kpr, status
+      }));
+      const jsonStr = JSON.stringify(exported, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'master-unit-monard.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File JSON master unit Monard diunduh.');
+    }
+
+    function requestResetDefault() {
+      if (!canWriteUnits()) return;
+      document.getElementById('reset-confirm-banner').classList.remove('hidden');
+    }
+
+    function cancelResetDefault() {
+      document.getElementById('reset-confirm-banner').classList.add('hidden');
+    }
+
+    async function confirmResetDefault() {
+      if (!canWriteUnits()) return;
+      try {
+        if (await publishUnits({ reset: true })) {
+          cancelResetDefault();
+          showToast('Daftar publik dikembalikan ke data bawaan.');
+        }
+      } catch (error) {
+        showToast(error.message);
+      }
+    }
+
+    function setupInteractiveMenusAndModals() {
+      const menu = document.getElementById('unit-action-menu');
+      const editBtn = document.getElementById('action-menu-edit');
+      const setToGroup = document.getElementById('action-menu-setto-group');
+      const setToTrigger = document.getElementById('action-menu-setto-trigger');
+      const setToList = document.getElementById('action-menu-setto-list');
+
+      editBtn.addEventListener('click', () => {
+        const kode = activeActionKode;
+        closeActionMenu();
+        if (kode) openUnitModal(kode);
+      });
+
+      let setToHoverOpenedAt = 0;
+
+      setToTrigger.addEventListener('click', event => {
+        event.stopPropagation();
+        if (setToTrigger.disabled) return;
+        if (!setToList.classList.contains('hidden') && performance.now() - setToHoverOpenedAt < 600) {
+          return;
+        }
+        const willOpen = setToList.classList.contains('hidden');
+        setToList.classList.toggle('hidden', !willOpen);
+        setToTrigger.setAttribute('aria-expanded', String(willOpen));
+        if (willOpen && activeActionAnchor) positionActionMenu(activeActionAnchor, menu);
+      });
+
+      setToGroup.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse' && !setToTrigger.disabled && setToList.classList.contains('hidden')) {
+          setToHoverOpenedAt = performance.now();
+          setToList.classList.remove('hidden');
+          setToTrigger.setAttribute('aria-expanded', 'true');
+          if (activeActionAnchor) positionActionMenu(activeActionAnchor, menu);
+        }
+      });
+
+      setToList.querySelectorAll('[data-set-status]').forEach(btn => {
+        btn.addEventListener('click', event => {
+          event.stopPropagation();
+          if (btn.disabled || !activeActionKode) return;
+          quickSetUnitStatus(activeActionKode, btn.getAttribute('data-set-status'));
+        });
+      });
+
+      document.getElementById('action-menu-edit-hold-dev').addEventListener('click', event => {
+        event.stopPropagation();
+        const kode = activeActionKode;
+        closeActionMenu();
+        if (kode) openUnitModal(kode, 'hold_developer');
+      });
+
+      menu.addEventListener('click', event => event.stopPropagation());
+      document.addEventListener('click', () => closeActionMenu());
+      window.addEventListener('scroll', () => {
+        if (!activeActionAnchor || menu.classList.contains('hidden')) return;
+        const rect = activeActionAnchor.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) {
+          closeActionMenu();
+        } else {
+          positionActionMenu(activeActionAnchor, menu);
+        }
+      }, { passive: true });
+      window.addEventListener('resize', () => closeActionMenu());
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          closeActionMenu();
+          closeSiteplanModal();
+        }
+      });
+
+      // Hold-to-Confirm 2s pada tombol Hapus di modal Edit
+      const delBtn = document.getElementById('modal-delete-btn');
+      delBtn.addEventListener('pointerdown', startHoldDelete);
+      delBtn.addEventListener('pointerup', () => cancelHoldDelete(true));
+      delBtn.addEventListener('pointerleave', () => cancelHoldDelete(true));
+      delBtn.addEventListener('pointercancel', () => cancelHoldDelete(false));
+      delBtn.addEventListener('keydown', event => {
+        if ((event.key === ' ' || event.key === 'Enter') && !event.repeat) {
+          event.preventDefault();
+          startHoldDelete(event);
+        }
+      });
+      delBtn.addEventListener('keyup', event => {
+        if (event.key === ' ' || event.key === 'Enter') {
+          event.preventDefault();
+          cancelHoldDelete(true);
+        }
+      });
+      delBtn.addEventListener('blur', () => cancelHoldDelete(false));
+    }
+
+    // Inisialisasi aplikasi saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      initSiteplanSvgDefs();
+      setupInteractiveMenusAndModals();
+      loadSharedUnits();
+      initializePromo({
+        applyPromo: applyActivePromo,
+        openLogin: () => switchView('login'),
+        onAdminChange: updateUnitAdminAccess,
+        onLogout: () => { switchView('siteplan'); showToast('Anda sudah keluar.'); },
+        notify: showToast
+      });
+    });
+  </script>
+</body>
+</html>
