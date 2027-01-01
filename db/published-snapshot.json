@@ -1,0 +1,1756 @@
+{
+  "metadata": {
+    "project": "monard-payment-calculator",
+    "source": "published",
+    "exportedAt": "2026-12-31T12:40:04Z",
+    "tables": {
+      "promo_settings": 1,
+      "unit_lists": 2,
+      "unit_stock": 43
+    }
+  },
+  "promo_settings": [
+    {
+      "id": "active",
+      "configuration": {
+        "period": "2027-01",
+        "giftName": "iPhone 18 Pro Max",
+        "discounts": {
+          "Cash Keras": 1550,
+          "KPR DP 10%": 1500,
+          "KPR DP Subsidi": 300,
+          "Cash Bertahap 12x": 1000
+        },
+        "conversionBps": 100
+      }
+    }
+  ],
+  "unit_lists": [
+    {
+      "id": "active",
+      "revision": 35,
+      "units": [
+        {
+          "lb": 380,
+          "lt": 298,
+          "no": 1,
+          "blok": "A1",
+          "kode": "A1/1",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 200,
+          "no": 2,
+          "blok": "A1",
+          "kode": "A1/2",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 200,
+          "no": 3,
+          "blok": "A1",
+          "kode": "A1/3",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 200,
+          "no": 5,
+          "blok": "A1",
+          "kode": "A1/5",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 200,
+          "no": 6,
+          "blok": "A1",
+          "kode": "A1/6",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 200,
+          "no": 7,
+          "blok": "A1",
+          "kode": "A1/7",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 300,
+          "no": 8,
+          "blok": "A1",
+          "kode": "A1/8",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 253,
+          "no": 1,
+          "blok": "A2",
+          "kode": "A2/1",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 2,
+          "blok": "A2",
+          "kode": "A2/2",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 3,
+          "blok": "A2",
+          "kode": "A2/3",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 5,
+          "blok": "A2",
+          "kode": "A2/5",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 6,
+          "blok": "A2",
+          "kode": "A2/6",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 7,
+          "blok": "A2",
+          "kode": "A2/7",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 8,
+          "blok": "A2",
+          "kode": "A2/8",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 9,
+          "blok": "A2",
+          "kode": "A2/9",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 187,
+          "no": 10,
+          "blok": "A2",
+          "kode": "A2/10",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 298,
+          "no": 1,
+          "blok": "B1",
+          "kode": "B1/1",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 200,
+          "no": 2,
+          "blok": "B1",
+          "kode": "B1/2",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 200,
+          "no": 3,
+          "blok": "B1",
+          "kode": "B1/3",
+          "price": 11305114000,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 200,
+          "no": 5,
+          "blok": "B1",
+          "kode": "B1/5",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 200,
+          "no": 6,
+          "blok": "B1",
+          "kode": "B1/6",
+          "price": 11305114000,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 200,
+          "no": 7,
+          "blok": "B1",
+          "kode": "B1/7",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 300,
+          "no": 8,
+          "blok": "B1",
+          "kode": "B1/8",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 253,
+          "no": 1,
+          "blok": "B2",
+          "kode": "B2/1",
+          "price": 9777066000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 2,
+          "blok": "B2",
+          "kode": "B2/2",
+          "price": 7071028000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 3,
+          "blok": "B2",
+          "kode": "B2/3",
+          "price": 7071028000,
+          "status": "hold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 5,
+          "blok": "B2",
+          "kode": "B2/5",
+          "price": 7071028000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 6,
+          "blok": "B2",
+          "kode": "B2/6",
+          "price": 7071028000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 7,
+          "blok": "B2",
+          "kode": "B2/7",
+          "price": 7071028000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 8,
+          "blok": "B2",
+          "kode": "B2/8",
+          "price": 7071028000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 187,
+          "no": 9,
+          "blok": "B2",
+          "kode": "B2/9",
+          "price": 8117588000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 253,
+          "no": 1,
+          "blok": "B3",
+          "kode": "B3/1",
+          "price": 9545220000,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 2,
+          "blok": "B3",
+          "kode": "B3/2",
+          "price": 6930821000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 3,
+          "blok": "B3",
+          "kode": "B3/3",
+          "price": 6930821000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 5,
+          "blok": "B3",
+          "kode": "B3/5",
+          "price": 6930821000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 6,
+          "blok": "B3",
+          "kode": "B3/6",
+          "price": 6930821000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 7,
+          "blok": "B3",
+          "kode": "B3/7",
+          "price": 6930821000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 203,
+          "no": 8,
+          "blok": "B3",
+          "kode": "B3/8",
+          "price": 8370701000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 178,
+          "no": 1,
+          "blok": "B5",
+          "kode": "B5/1",
+          "price": 6603011000,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 2,
+          "blok": "B5",
+          "kode": "B5/2",
+          "price": 5133557000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 3,
+          "blok": "B5",
+          "kode": "B5/3",
+          "price": 5133557000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 5,
+          "blok": "B5",
+          "kode": "B5/5",
+          "price": 5133557000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 6,
+          "blok": "B5",
+          "kode": "B5/6",
+          "price": 5133557000,
+          "status": "hold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 7,
+          "blok": "B5",
+          "kode": "B5/7",
+          "price": 5133557000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 8,
+          "blok": "B5",
+          "kode": "B5/8",
+          "price": 5133557000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 180,
+          "no": 9,
+          "blok": "B5",
+          "kode": "B5/9",
+          "price": 6767691000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 178,
+          "no": 1,
+          "blok": "B6",
+          "kode": "B6/1",
+          "price": 6363133000,
+          "status": "hold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 2,
+          "blok": "B6",
+          "kode": "B6/2",
+          "price": 4971841000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 3,
+          "blok": "B6",
+          "kode": "B6/3",
+          "price": 4971841000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 5,
+          "blok": "B6",
+          "kode": "B6/5",
+          "price": 4971841000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 6,
+          "blok": "B6",
+          "kode": "B6/6",
+          "price": 4971841000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 7,
+          "blok": "B6",
+          "kode": "B6/7",
+          "price": 4971841000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 164,
+          "no": 8,
+          "blok": "B6",
+          "kode": "B6/8",
+          "price": 6125654000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 178,
+          "no": 1,
+          "blok": "B7",
+          "kode": "B7/1",
+          "price": 6603011000,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 2,
+          "blok": "B7",
+          "kode": "B7/2",
+          "price": 5133557000,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 3,
+          "blok": "B7",
+          "kode": "B7/3",
+          "price": 5133557000,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 5,
+          "blok": "B7",
+          "kode": "B7/5",
+          "price": 5133557000,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 6,
+          "blok": "B7",
+          "kode": "B7/6",
+          "price": 5133557000,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 7,
+          "blok": "B7",
+          "kode": "B7/7",
+          "price": 5133557000,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 164,
+          "no": 8,
+          "blok": "B7",
+          "kode": "B7/8",
+          "price": 6352190000,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 178,
+          "no": 1,
+          "blok": "B8",
+          "kode": "B8/1",
+          "price": 6363133000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 2,
+          "blok": "B8",
+          "kode": "B8/2",
+          "price": 4971841000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 3,
+          "blok": "B8",
+          "kode": "B8/3",
+          "price": 4971841000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 5,
+          "blok": "B8",
+          "kode": "B8/5",
+          "price": 4971841000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 6,
+          "blok": "B8",
+          "kode": "B8/6",
+          "price": 0,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 7,
+          "blok": "B8",
+          "kode": "B8/7",
+          "price": 0,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 165,
+          "no": 8,
+          "blok": "B8",
+          "kode": "B8/8",
+          "price": 6150241000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 178,
+          "no": 1,
+          "blok": "B9",
+          "kode": "B9/1",
+          "price": 6693205000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 2,
+          "blok": "B9",
+          "kode": "B9/2",
+          "price": 5194362000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 3,
+          "blok": "B9",
+          "kode": "B9/3",
+          "price": 5194362000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 5,
+          "blok": "B9",
+          "kode": "B9/5",
+          "price": 5194362000,
+          "status": "hold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 6,
+          "blok": "B9",
+          "kode": "B9/6",
+          "price": 5194362000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 7,
+          "blok": "B9",
+          "kode": "B9/7",
+          "price": 5194362000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 164,
+          "no": 8,
+          "blok": "B9",
+          "kode": "B9/8",
+          "price": 6437368000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 240,
+          "no": 9,
+          "blok": "B9",
+          "kode": "B9/9",
+          "price": 8450469000,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 160,
+          "no": 10,
+          "blok": "B9",
+          "kode": "B9/10",
+          "price": 6228046000,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 240,
+          "no": 11,
+          "blok": "B9",
+          "kode": "B9/11",
+          "price": 8450469000,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        }
+      ]
+    },
+    {
+      "id": "default",
+      "revision": 2,
+      "units": [
+        {
+          "lb": 380,
+          "lt": 298,
+          "no": 1,
+          "blok": "A1",
+          "kode": "A1/1",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 200,
+          "no": 2,
+          "blok": "A1",
+          "kode": "A1/2",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 200,
+          "no": 3,
+          "blok": "A1",
+          "kode": "A1/3",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 200,
+          "no": 5,
+          "blok": "A1",
+          "kode": "A1/5",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 200,
+          "no": 6,
+          "blok": "A1",
+          "kode": "A1/6",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 200,
+          "no": 7,
+          "blok": "A1",
+          "kode": "A1/7",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 300,
+          "no": 8,
+          "blok": "A1",
+          "kode": "A1/8",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 253,
+          "no": 1,
+          "blok": "A2",
+          "kode": "A2/1",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 2,
+          "blok": "A2",
+          "kode": "A2/2",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 3,
+          "blok": "A2",
+          "kode": "A2/3",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 5,
+          "blok": "A2",
+          "kode": "A2/5",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 6,
+          "blok": "A2",
+          "kode": "A2/6",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 7,
+          "blok": "A2",
+          "kode": "A2/7",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 8,
+          "blok": "A2",
+          "kode": "A2/8",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 9,
+          "blok": "A2",
+          "kode": "A2/9",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 187,
+          "no": 10,
+          "blok": "A2",
+          "kode": "A2/10",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 298,
+          "no": 1,
+          "blok": "B1",
+          "kode": "B1/1",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 200,
+          "no": 2,
+          "blok": "B1",
+          "kode": "B1/2",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 200,
+          "no": 3,
+          "blok": "B1",
+          "kode": "B1/3",
+          "price": 11305114000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 200,
+          "no": 5,
+          "blok": "B1",
+          "kode": "B1/5",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 200,
+          "no": 6,
+          "blok": "B1",
+          "kode": "B1/6",
+          "price": 11305114000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 200,
+          "no": 7,
+          "blok": "B1",
+          "kode": "B1/7",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 380,
+          "lt": 300,
+          "no": 8,
+          "blok": "B1",
+          "kode": "B1/8",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 253,
+          "no": 1,
+          "blok": "B2",
+          "kode": "B2/1",
+          "price": 9777066000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 2,
+          "blok": "B2",
+          "kode": "B2/2",
+          "price": 7071028000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 3,
+          "blok": "B2",
+          "kode": "B2/3",
+          "price": 7071028000,
+          "status": "hold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 5,
+          "blok": "B2",
+          "kode": "B2/5",
+          "price": 7071028000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 6,
+          "blok": "B2",
+          "kode": "B2/6",
+          "price": 7071028000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 7,
+          "blok": "B2",
+          "kode": "B2/7",
+          "price": 7071028000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 8,
+          "blok": "B2",
+          "kode": "B2/8",
+          "price": 7071028000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 187,
+          "no": 9,
+          "blok": "B2",
+          "kode": "B2/9",
+          "price": 8117588000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 253,
+          "no": 1,
+          "blok": "B3",
+          "kode": "B3/1",
+          "price": 9545220000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 2,
+          "blok": "B3",
+          "kode": "B3/2",
+          "price": 6930821000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 3,
+          "blok": "B3",
+          "kode": "B3/3",
+          "price": 6930821000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 5,
+          "blok": "B3",
+          "kode": "B3/5",
+          "price": 6930821000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 6,
+          "blok": "B3",
+          "kode": "B3/6",
+          "price": 6930821000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 153,
+          "no": 7,
+          "blok": "B3",
+          "kode": "B3/7",
+          "price": 6930821000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 200,
+          "lt": 203,
+          "no": 8,
+          "blok": "B3",
+          "kode": "B3/8",
+          "price": 8370701000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 178,
+          "no": 1,
+          "blok": "B5",
+          "kode": "B5/1",
+          "price": 6603011000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 2,
+          "blok": "B5",
+          "kode": "B5/2",
+          "price": 5133557000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 3,
+          "blok": "B5",
+          "kode": "B5/3",
+          "price": 5133557000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 5,
+          "blok": "B5",
+          "kode": "B5/5",
+          "price": 5133557000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 6,
+          "blok": "B5",
+          "kode": "B5/6",
+          "price": 5133557000,
+          "status": "hold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 7,
+          "blok": "B5",
+          "kode": "B5/7",
+          "price": 5133557000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 8,
+          "blok": "B5",
+          "kode": "B5/8",
+          "price": 5133557000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 180,
+          "no": 9,
+          "blok": "B5",
+          "kode": "B5/9",
+          "price": 6767691000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 178,
+          "no": 1,
+          "blok": "B6",
+          "kode": "B6/1",
+          "price": 6363133000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 2,
+          "blok": "B6",
+          "kode": "B6/2",
+          "price": 4971841000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 3,
+          "blok": "B6",
+          "kode": "B6/3",
+          "price": 4971841000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 5,
+          "blok": "B6",
+          "kode": "B6/5",
+          "price": 4971841000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 6,
+          "blok": "B6",
+          "kode": "B6/6",
+          "price": 4971841000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 7,
+          "blok": "B6",
+          "kode": "B6/7",
+          "price": 4971841000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 164,
+          "no": 8,
+          "blok": "B6",
+          "kode": "B6/8",
+          "price": 6125654000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 178,
+          "no": 1,
+          "blok": "B7",
+          "kode": "B7/1",
+          "price": 6603011000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 2,
+          "blok": "B7",
+          "kode": "B7/2",
+          "price": 5133557000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 3,
+          "blok": "B7",
+          "kode": "B7/3",
+          "price": 5133557000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 5,
+          "blok": "B7",
+          "kode": "B7/5",
+          "price": 5133557000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 6,
+          "blok": "B7",
+          "kode": "B7/6",
+          "price": 5133557000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 7,
+          "blok": "B7",
+          "kode": "B7/7",
+          "price": 5133557000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 164,
+          "no": 8,
+          "blok": "B7",
+          "kode": "B7/8",
+          "price": 6352190000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 178,
+          "no": 1,
+          "blok": "B8",
+          "kode": "B8/1",
+          "price": 6363133000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 2,
+          "blok": "B8",
+          "kode": "B8/2",
+          "price": 4971841000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 3,
+          "blok": "B8",
+          "kode": "B8/3",
+          "price": 4971841000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 5,
+          "blok": "B8",
+          "kode": "B8/5",
+          "price": 4971841000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 6,
+          "blok": "B8",
+          "kode": "B8/6",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 7,
+          "blok": "B8",
+          "kode": "B8/7",
+          "price": 0,
+          "status": "hold_developer",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 165,
+          "no": 8,
+          "blok": "B8",
+          "kode": "B8/8",
+          "price": 6150241000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 178,
+          "no": 1,
+          "blok": "B9",
+          "kode": "B9/1",
+          "price": 6693205000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 2,
+          "blok": "B9",
+          "kode": "B9/2",
+          "price": 5194362000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 3,
+          "blok": "B9",
+          "kode": "B9/3",
+          "price": 5194362000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 5,
+          "blok": "B9",
+          "kode": "B9/5",
+          "price": 5194362000,
+          "status": "hold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 6,
+          "blok": "B9",
+          "kode": "B9/6",
+          "price": 5194362000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 120,
+          "no": 7,
+          "blok": "B9",
+          "kode": "B9/7",
+          "price": 5194362000,
+          "status": "sold",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 164,
+          "no": 8,
+          "blok": "B9",
+          "kode": "B9/8",
+          "price": 6437368000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 240,
+          "no": 9,
+          "blok": "B9",
+          "kode": "B9/9",
+          "price": 8450469000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 160,
+          "no": 10,
+          "blok": "B9",
+          "kode": "B9/10",
+          "price": 6228046000,
+          "status": "available",
+          "subsidi_kpr": 0
+        },
+        {
+          "lb": 158,
+          "lt": 240,
+          "no": 11,
+          "blok": "B9",
+          "kode": "B9/11",
+          "price": 8450469000,
+          "status": "available",
+          "subsidi_kpr": 0
+        }
+      ]
+    }
+  ],
+  "unit_stock": [
+    {
+      "kode": "B2/1",
+      "status": "available"
+    },
+    {
+      "kode": "B2/2",
+      "status": "sold"
+    },
+    {
+      "kode": "B2/3",
+      "status": "hold"
+    },
+    {
+      "kode": "B2/5",
+      "status": "available"
+    },
+    {
+      "kode": "B2/6",
+      "status": "available"
+    },
+    {
+      "kode": "B2/7",
+      "status": "available"
+    },
+    {
+      "kode": "B2/8",
+      "status": "available"
+    },
+    {
+      "kode": "B2/9",
+      "status": "available"
+    },
+    {
+      "kode": "B3/2",
+      "status": "sold"
+    },
+    {
+      "kode": "B3/3",
+      "status": "sold"
+    },
+    {
+      "kode": "B3/5",
+      "status": "available"
+    },
+    {
+      "kode": "B3/6",
+      "status": "sold"
+    },
+    {
+      "kode": "B3/7",
+      "status": "sold"
+    },
+    {
+      "kode": "B3/8",
+      "status": "available"
+    },
+    {
+      "kode": "B5/1",
+      "status": "available"
+    },
+    {
+      "kode": "B5/2",
+      "status": "available"
+    },
+    {
+      "kode": "B5/3",
+      "status": "available"
+    },
+    {
+      "kode": "B5/5",
+      "status": "available"
+    },
+    {
+      "kode": "B5/6",
+      "status": "hold"
+    },
+    {
+      "kode": "B5/7",
+      "status": "sold"
+    },
+    {
+      "kode": "B5/8",
+      "status": "available"
+    },
+    {
+      "kode": "B5/9",
+      "status": "available"
+    },
+    {
+      "kode": "B6/1",
+      "status": "available"
+    },
+    {
+      "kode": "B6/2",
+      "status": "sold"
+    },
+    {
+      "kode": "B6/3",
+      "status": "sold"
+    },
+    {
+      "kode": "B6/5",
+      "status": "sold"
+    },
+    {
+      "kode": "B6/6",
+      "status": "sold"
+    },
+    {
+      "kode": "B6/7",
+      "status": "sold"
+    },
+    {
+      "kode": "B6/8",
+      "status": "available"
+    },
+    {
+      "kode": "B8/1",
+      "status": "sold"
+    },
+    {
+      "kode": "B8/2",
+      "status": "sold"
+    },
+    {
+      "kode": "B8/3",
+      "status": "sold"
+    },
+    {
+      "kode": "B8/5",
+      "status": "sold"
+    },
+    {
+      "kode": "B8/6",
+      "status": "sold"
+    },
+    {
+      "kode": "B8/7",
+      "status": "sold"
+    },
+    {
+      "kode": "B8/8",
+      "status": "available"
+    },
+    {
+      "kode": "B9/1",
+      "status": "available"
+    },
+    {
+      "kode": "B9/2",
+      "status": "sold"
+    },
+    {
+      "kode": "B9/3",
+      "status": "sold"
+    },
+    {
+      "kode": "B9/5",
+      "status": "hold"
+    },
+    {
+      "kode": "B9/6",
+      "status": "sold"
+    },
+    {
+      "kode": "B9/7",
+      "status": "sold"
+    },
+    {
+      "kode": "B9/8",
+      "status": "available"
+    }
+  ]
+}
